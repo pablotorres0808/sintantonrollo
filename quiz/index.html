@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tu Wrap Digital UTVCO — Sin Tanto Rollo</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 56'%3E%3Crect x='6' y='12' width='52' height='36' rx='8' fill='%2335AAB9' stroke='%23121212' stroke-width='2.5'/%3E%3Crect x='12' y='17' width='32' height='26' rx='5' fill='%23233133' stroke='%23121212' stroke-width='2'/%3E%3Ccircle cx='23' cy='28' r='3.5' fill='%2382E8F5'/%3E%3Ccircle cx='35' cy='28' r='3.5' fill='%2382E8F5'/%3E%3Cpath d='M25 35 Q29 38 33 35' stroke='%2382E8F5' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3Crect x='48' y='38' width='6' height='4' rx='1' fill='%237D878E' stroke='%23121212' stroke-width='1.5'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FEFEFE;
+      --card: #F3F4F6;
+      --white: #FFFFFF;
+      --ink: #121212;
+      --muted: #62666D;
+      --lime: #C1F91E;
+      --red: #FF3B30;
+      --border: rgba(18, 18, 18, 0.09);
+      --shadow: 0 16px 40px rgba(18, 18, 18, 0.06);
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      overflow-x: clip;
+    }
+
+    h1, h2, h3, .display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      letter-spacing: -0.03em;
+    }
+
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(254, 254, 254, 0.9);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      width: 100%;
+      padding: 13px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 16px;
+    }
+
+    .nav-right { display: flex; align-items: center; gap: 12px; }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-ghost:hover { background: var(--lime); }
+    .btn-ghost.active { background: var(--lime); border-color: rgba(18, 18, 18, 0.2); }
+
+    main {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 96px 24px 72px;
+    }
+
+    .stage-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 32px;
+      box-shadow: var(--shadow);
+      padding: 40px 44px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Setup Layout */
+    .setup-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .form-2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 22px 0 18px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .field input, .field select {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 16px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .field input:focus, .field select:focus {
+      border-color: var(--ink);
+      background: #FFFFFF;
+    }
+
+    .cuatri-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .cuatri-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.16s var(--ease);
+    }
+
+    .cuatri-btn.active {
+      background: var(--ink);
+      color: var(--lime);
+      border-color: var(--ink);
+      transform: scale(1.07);
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 30px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #FFFFFF;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.25s var(--ease), background 0.2s ease, color 0.2s ease;
+    }
+
+    .cta-btn:hover {
+      background: var(--lime);
+      color: var(--ink);
+      transform: scale(1.03);
+    }
+
+    /* QUIZ VIEW WITH SMOOTH SLIDE & SCALE TRANSITIONS */
+    .quiz-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .hook-urgent {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pulse-red {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--red);
+      box-shadow: 0 0 0 4px rgba(255, 59, 48, 0.2);
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--card);
+      overflow: hidden;
+      margin-bottom: 30px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--ink) 0%, #3b444b 65%, var(--lime) 100%);
+      border-radius: 999px;
+      transition: width 0.45s var(--ease);
+    }
+
+    @keyframes enterRight {
+      0% { opacity: 0; transform: translateX(36px) scale(0.97); }
+      100% { opacity: 1; transform: translateX(0) scale(1); }
+    }
+
+    @keyframes exitLeft {
+      0% { opacity: 1; transform: translateX(0) scale(1); }
+      100% { opacity: 0; transform: translateX(-42px) scale(0.96); }
+    }
+
+    .q-enter { animation: enterRight 0.36s var(--ease) forwards; }
+    .q-exit { animation: exitLeft 0.28s var(--ease) forwards; }
+
+    .visual-opts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    .opt-tile {
+      background: var(--card);
+      border: 1.5px solid transparent;
+      border-radius: 22px;
+      padding: 20px;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      cursor: pointer;
+      font-family: inherit;
+      color: var(--ink);
+      transition: transform 0.2s var(--ease), background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .opt-tile:hover {
+      transform: translateY(-3px);
+      background: #ECEEF2;
+      box-shadow: 0 10px 22px rgba(0,0,0,0.05);
+    }
+
+    .opt-tile.picked {
+      background: var(--lime);
+      border-color: var(--ink);
+      transform: scale(0.98);
+    }
+
+    .opt-emoji {
+      font-size: 28px;
+      width: 54px; height: 54px;
+      border-radius: 16px;
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .opt-txt { font-size: 15px; font-weight: 600; line-height: 1.35; }
+
+    .reaction-banner {
+      margin-top: 22px;
+      padding: 14px 18px;
+      border-radius: 16px;
+      background: #121212;
+      color: #C1F91E;
+      font-size: 14px;
+      font-weight: 600;
+      animation: enterRight 0.25s var(--ease) forwards;
+    }
+
+    /* WRAPPED RESULT SCREEN */
+    .result-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .wrap-card {
+      background: linear-gradient(155deg, #121212 0%, #1F2429 100%);
+      color: #FFFFFF;
+      border-radius: 30px;
+      padding: 32px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.18);
+    }
+
+    .wrap-halo {
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 240px; height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(193,249,30,0.38) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .wrap-brand-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .wrap-student-name {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: clamp(32px, 4vw, 44px);
+      line-height: 1.05;
+      color: #FFFFFF;
+    }
+
+    .explain-panel {
+      background: var(--card);
+      border-radius: 24px;
+      padding: 26px;
+      margin-bottom: 20px;
+    }
+
+    .plan-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .plan-step {
+      background: #FFFFFF;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 14px;
+      font-weight: 500;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .plan-num {
+      width: 22px; height: 22px;
+      border-radius: 50%;
+      background: var(--lime);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .chart-box {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 24px;
+      margin-bottom: 22px;
+    }
+
+    .bar-item { margin-bottom: 12px; }
+    .bar-head { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; margin-bottom: 5px; }
+    .bar-bg { height: 9px; border-radius: 99px; background: #ECEEF2; overflow: hidden; }
+    .bar-fg { height: 100%; border-radius: 99px; transition: width 0.8s var(--ease); }
+
+    .hidden { display: none !important; }
+    #fxCanvas { position: fixed; inset: 0; pointer-events: none; z-index: 600; }
+
+    @media (max-width: 860px) {
+      .setup-grid, .result-grid, .form-2col, .visual-opts { grid-template-columns: 1fr; }
+      .stage-card { padding: 26px 18px; }
+      .nav-wrap { padding: 12px 16px; }
+      main { padding: 80px 14px 52px; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="fxCanvas"></canvas>
+
+  <header>
+    <div class="nav-wrap">
+      <a href="/" class="brand">
+        <svg width="34" height="30" viewBox="0 0 64 56" aria-hidden="true">
+          <line x1="24" y1="12" x2="17" y2="3" stroke="#121212" stroke-width="2.5" stroke-linecap="round" />
+          <circle cx="16" cy="3" r="2.2" fill="#7D878E" stroke="#121212" stroke-width="1.5" />
+          <line x1="40" y1="12" x2="47" y2="3" stroke="#121212" stroke-width="2.5" stroke-linecap="round" />
+          <circle cx="48" cy="3" r="2.2" fill="#7D878E" stroke="#121212" stroke-width="1.5" />
+          <rect x="6" y="12" width="52" height="36" rx="8" fill="#35AAB9" stroke="#121212" stroke-width="2.5" />
+          <rect x="12" y="17" width="32" height="26" rx="5" fill="#233133" stroke="#121212" stroke-width="2" />
+          <path d="M16 30 Q21 23 26 30 T36 30 T41 30" fill="none" stroke="#C1F91E" stroke-width="2.4" stroke-linecap="round" />
+          <circle cx="51" cy="23" r="2.8" fill="#7D878E" stroke="#121212" stroke-width="1.5" />
+          <circle cx="51" cy="32" r="2.8" fill="#7D878E" stroke="#121212" stroke-width="1.5" />
+          <rect x="48" y="38" width="6" height="4" rx="1" fill="#7D878E" stroke="#121212" stroke-width="1.5" />
+        </svg>
+        <span>Sin Tanto Rollo</span>
+      </a>
+
+      <div class="nav-right">
+        <button type="button" id="soundToggle" class="btn-ghost active">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+          <span>Sonido</span>
+        </button>
+        <a href="/" class="btn-ghost">← Volver al inicio</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="stage-card">
+      <!-- STEP 1: UTVCO STUDENT SETUP -->
+      <div id="setupView" class="setup-grid">
+        <div>
+          <h1 style="font-size:clamp(32px, 4vw, 48px); line-height:1.05; margin-bottom:10px;">
+            Tu Wrap Digital <span style="background:var(--lime); padding:0 8px; border-radius:10px;">UTVCO</span>
+          </h1>
+          <p style="font-size:15px; color:var(--muted);">
+            Descubre en 60 segundos qué trampa psicológica domina tu tiempo frente a la pantalla y descarga tu tarjeta personalizada.
+          </p>
+
+          <div class="form-2col">
+            <div class="field">
+              <label for="inName">Tu Nombre</label>
+              <input id="inName" type="text" placeholder="Ej. Sofía Martínez" maxlength="26" />
+            </div>
+            <div class="field">
+              <label for="inAge">Tu Edad</label>
+              <select id="inAge">
+                <option value="18">18 años</option>
+                <option value="19">19 años</option>
+                <option value="20" selected>20 años</option>
+                <option value="21">21 años</option>
+                <option value="22">22 años</option>
+                <option value="23">23 años</option>
+                <option value="24+">24 o más</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="inCareer">Carrera UTVCO</label>
+              <select id="inCareer">
+                <option value="Gastronomía">Gastronomía</option>
+                <option value="Negocios y Mercadotecnia">Negocios y Mercadotecnia</option>
+                <option value="Diseño Textil y Moda">Diseño Textil y Moda</option>
+                <option value="TI e Innovación Digital">TI e Innovación Digital</option>
+                <option value="Mecatrónica">Mecatrónica</option>
+                <option value="Energía y Desarrollo Sostenible">Energía y Desarrollo Sostenible</option>
+                <option value="Agricultura Sustentable y Protegida">Agricultura Sustentable y Protegida</option>
+                <option value="Otra / Invitado">Otra carrera / Invitado</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="inApp">App que más usas</label>
+              <select id="inApp">
+                <option value="TikTok">TikTok</option>
+                <option value="Instagram">Instagram</option>
+                <option value="YouTube">YouTube</option>
+                <option value="Netflix">Netflix</option>
+                <option value="Snapchat">Snapchat / Duolingo</option>
+                <option value="X">X</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Cuatrimestre actual (1° al 10°)</label>
+            <div class="cuatri-grid" id="cuatriGrid"></div>
+          </div>
+
+          <button type="button" class="cta-btn" id="startBtn">Comenzar 7 preguntas →</button>
+          <span id="errText" style="margin-left:14px; font-size:13px; color:var(--red); font-weight:600;"></span>
+        </div>
+
+        <div style="display:flex; justify-content:center;">
+          <img src="../assets/maestro-card.png" alt="Robot Sin Tanto Rollo" style="width:100%; max-width:320px; height:auto;" />
+        </div>
+      </div>
+
+      <!-- STEP 2: VISUAL ANIMATED QUESTIONS (Emojis kept inside options!) -->
+      <div id="quizView" class="hidden">
+        <div class="quiz-top">
+          <div class="hook-urgent">
+            <span class="pulse-red"></span>
+            <span id="zeigarnikHook">Faltan 7 pasos para destapar tu perfil</span>
+          </div>
+          <span style="font-size:13px; font-weight:700; color:var(--muted);" id="qTag">SCROLL INFINITO</span>
+        </div>
+
+        <div class="progress-bar">
+          <div class="progress-fill" id="qFill" style="width:14%;"></div>
+        </div>
+
+        <div id="qStage" class="q-enter">
+          <h2 id="qTitle" style="font-size:clamp(24px, 3.2vw, 34px); line-height:1.15;"></h2>
+          <div class="visual-opts" id="qOptions"></div>
+        </div>
+
+        <div id="qReaction" class="reaction-banner hidden"></div>
+
+        <div style="margin-top:26px;">
+          <button type="button" class="btn-ghost" id="prevBtn">← Regresar</button>
+        </div>
+      </div>
+
+      <!-- STEP 3: DETAILED WRAPPED EXPLANATION, RADAR + BAR CHARTS & PNG DOWNLOAD -->
+      <div id="resultView" class="hidden">
+        <div class="result-grid">
+          <!-- Left: Live Wrap Preview -->
+          <div class="wrap-card">
+            <div class="wrap-halo"></div>
+            <div class="wrap-brand-row">
+              <svg width="34" height="30" viewBox="0 0 64 56" aria-hidden="true">
+                <line x1="24" y1="12" x2="17" y2="3" stroke="#FFF" stroke-width="2.5" stroke-linecap="round" />
+                <line x1="40" y1="12" x2="47" y2="3" stroke="#FFF" stroke-width="2.5" stroke-linecap="round" />
+                <rect x="6" y="12" width="52" height="36" rx="8" fill="#35AAB9" stroke="#121212" stroke-width="2.5" />
+                <rect x="12" y="17" width="32" height="26" rx="5" fill="#233133" />
+                <path d="M16 30 Q21 23 26 30 T36 30 T41 30" fill="none" stroke="#C1F91E" stroke-width="2.5" stroke-linecap="round" />
+              </svg>
+              <span style="font-weight:800; font-size:15px; color:#C1F91E; letter-spacing:0.06em;">SIN TANTO ROLLO WRAPPED</span>
+            </div>
+
+            <div class="wrap-student-name" id="wrapBigName">SOFÍA M.</div>
+            <div id="wrapCareerLine" style="font-size:14px; font-weight:600; color:#C1F91E; margin:6px 0 22px;"></div>
+
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
+              <div>
+                <div class="display" id="wrapPct" style="font-size:74px; line-height:0.92;">0%</div>
+                <div style="font-size:12px; color:#A8ABB3; margin-top:6px;">NIVEL DE ENGANCHE DIGITAL</div>
+              </div>
+              <!-- Transparent Robot Character directly on dark Wrap card! -->
+              <img src="../assets/maestro-card.png" alt="Robot" style="width:140px; height:auto;" />
+            </div>
+
+            <h3 id="wrapArchetype" style="font-size:28px; margin:20px 0 8px;"></h3>
+            <p id="wrapShortNote" style="font-size:14px; color:#D4D7DD;"></p>
+
+            <div style="margin-top:22px; padding-top:16px; border-top:1px solid rgba(255,255,255,0.14); font-size:13px;">
+              Mecanismo que más te atrapa: <strong id="wrapTopTrap" style="color:var(--lime);"></strong>
+            </div>
+          </div>
+
+          <!-- Right: Why you got this + Clear Graphics + What to do -->
+          <div>
+            <div class="explain-panel">
+              <h3 style="font-size:20px; margin-bottom:8px;">¿Por qué te salió este resultado?</h3>
+              <p id="whyText" style="font-size:14.5px; color:#333;"></p>
+
+              <h3 style="font-size:18px; margin:20px 0 8px;">Qué puedes hacer desde hoy</h3>
+              <div class="plan-list" id="actionPlan"></div>
+            </div>
+
+            <div class="chart-box">
+              <h3 style="font-size:18px; margin-bottom:14px;">Gráfica por mecanismo</h3>
+              <div id="barsWrap"></div>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:12px;">
+              <button type="button" class="cta-btn" id="downloadWrapBtn">Descargar Mi Wrap Completo (PNG) ↓</button>
+              <button type="button" class="btn-ghost" id="retryBtn">Hacer otro intento</button>
+            </div>
+            <div id="dlStatus" style="margin-top:10px; font-size:13px; font-weight:600; color:#1c7a00;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const WEBHOOK_URL = "";
+    const STORAGE_KEY = "str_utvco_wrapped_v5";
+
+    /* --- 1. REAL AUDIBLE WEB AUDIO --- */
+    let soundOn = true;
+    let audioCtx = null;
+    function playTone(freq, dur = 0.08, type = "triangle", gainVal = 0.22) {
+      if (!soundOn) return;
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!audioCtx) audioCtx = new Ctx();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const o = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        o.type = type;
+        o.frequency.setValueAtTime(freq, now);
+        o.frequency.exponentialRampToValueAtTime(freq * 1.15, now + dur);
+        g.gain.setValueAtTime(0.001, now);
+        g.gain.linearRampToValueAtTime(gainVal, now + 0.01);
+        g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+        o.connect(g);
+        g.connect(audioCtx.destination);
+        o.start(now);
+        o.stop(now + dur + 0.01);
+      } catch {}
+    }
+
+    document.getElementById("soundToggle").onclick = (e) => {
+      soundOn = !soundOn;
+      e.currentTarget.classList.toggle("active", soundOn);
+      e.currentTarget.querySelector("span").textContent = soundOn ? "Sonido" : "Silencio";
+      if (soundOn) playTone(680, 0.1, "triangle", 0.22);
+    };
+
+    /* --- 2. CUATRIMESTRE 1..10 --- */
+    let selectedCuatri = "1°";
+    const cGrid = document.getElementById("cuatriGrid");
+    for (let i = 1; i <= 10; i++) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "cuatri-btn" + (i === 1 ? " active" : "");
+      b.textContent = `${i}°`;
+      b.onclick = () => {
+        selectedCuatri = `${i}°`;
+        cGrid.querySelectorAll(".cuatri-btn").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        playTone(580, 0.06);
+      };
+      cGrid.appendChild(b);
+    }
+
+    /* --- 3. QUESTIONS (WITH EMOJIS IN QUIZ CARDS) --- */
+    const QUESTIONS = [
+      {
+        tag: "SCROLL INFINITO",
+        q: "Abres TikTok o Reels «5 minutitos» ya acostado. ¿Qué pasa casi siempre?",
+        roasts: [
+          "Bien: sabes cerrar antes de que el algoritmo te atrape.",
+          "Esos 20 min extra son justo el inicio del gancho.",
+          "45 min volando demuestra la falta de pausas del scroll.",
+          "Dormirse con video corriendo elimina tu descanso natural."
+        ],
+        opts: [
+          { ico: "⏱️", text: "Cierro en menos de 10 minutos", s: 0 },
+          { ico: "📱", text: "Se me van unos 20 minutos más", s: 1 },
+          { ico: "🌙", text: "Veo la hora y pasaron +45 min", s: 2 },
+          { ico: "😴", text: "Me duermo con el cel reproduciendo", s: 3 }
+        ]
+      },
+      {
+        tag: "AUTOPLAY",
+        q: "Termina un capítulo en Netflix o un video en YouTube y arranca la cuenta regresiva de 5 segundos. ¿Qué haces?",
+        roasts: [
+          "Apagar la reproducción automática te devuelve el mando.",
+          "Cancelar antes de 5 s cansa cuando ya tienes sueño.",
+          "Esa cuenta rápida convierte un episodio en maratón.",
+          "Seguir viendo sin ganas es piloto automático."
+        ],
+        opts: [
+          { ico: "🛑", text: "Lo tengo apagado en mis apps", s: 0 },
+          { ico: "✋", text: "Suelo cancelarlo antes de que siga", s: 1 },
+          { ico: "🍿", text: "Casi siempre dejo correr el siguiente", s: 2 },
+          { ico: "😵", text: "Veo varios aunque ya ni me importe", s: 3 }
+        ]
+      },
+      {
+        tag: "PUNTOS ROJOS",
+        q: "Ves la bolita roja con un «1» en el ícono de Instagram o WhatsApp cuando hoy ni pensabas abrirla.",
+        roasts: [
+          "Sin globos rojos numéricos baja muchísimo la ansiedad.",
+          "Aunque la ignores, el color rojo ya jaló tu mirada.",
+          "Entrar solo para quitar la bolita es el truco exacto.",
+          "Sentir urgencia por avisos rojos es justo lo que buscan."
+        ],
+        opts: [
+          { ico: "🔕", text: "Tengo apagados los globos rojos", s: 0 },
+          { ico: "👀", text: "La ignoro aunque me estorba poquito", s: 1 },
+          { ico: "👆", text: "Entro rápido solo para limpiarla", s: 2 },
+          { ico: "🔴", text: "Me desespera ver avisos sin abrir", s: 3 }
+        ]
+      },
+      {
+        tag: "PULL-TO-REFRESH",
+        q: "Entras a Instagram, jalas hacia abajo para actualizar tu inicio, ves el circulito girando y no salió nada nuevo.",
+        roasts: [
+          "Salir al instante rompe el efecto tragamonedas.",
+          "Revisar cosas viejas te mantiene dentro de la app.",
+          "Jalar varias veces seguidas imita la palanca de casino.",
+          "Cambiar de app persiguiendo algo nuevo sigue el bucle."
+        ],
+        opts: [
+          { ico: "🚪", text: "Salgo de la app en ese instante", s: 0 },
+          { ico: "📜", text: "Miro posts viejos y luego salgo", s: 1 },
+          { ico: "🎰", text: "Jalo 2 o 3 veces seguidas por reflejo", s: 2 },
+          { ico: "🔄", text: "Salto directo a otra app a buscar", s: 3 }
+        ]
+      },
+      {
+        tag: "LAS RACHAS",
+        q: "11:58 PM y recuerdas que tu racha diaria está a 2 minutos de volver a cero.",
+        roasts: [
+          "Tu descanso vale más que un contador inventado.",
+          "Notar la presión prueba qué fuerte pesa el cero.",
+          "Mandar foto del techo es consistencia vacía.",
+          "Pagar protectores cierra el negocio de la ansiedad."
+        ],
+        opts: [
+          { ico: "🛌", text: "No sigo rachas o las dejo morir", s: 0 },
+          { ico: "🤔", text: "Lo pienso un segundo y me duermo", s: 1 },
+          { ico: "📸", text: "Mando cualquier foto rápida dormido", s: 2 },
+          { ico: "🛡️", text: "He usado o pagado protectores", s: 3 }
+        ]
+      },
+      {
+        tag: "DESBLOQUEOS",
+        q: "¿Con qué frecuencia desbloqueas el cel sin saber qué ibas a buscar?",
+        roasts: [
+          "Conservas intención clara en tus pausas.",
+          "Las esperas breves disparan el hábito muscular.",
+          "El pulgar ya abre la app antes de que decidas.",
+          "Volverlo a abrir a los 5 segundos es reflejo puro."
+        ],
+        opts: [
+          { ico: "🎯", text: "Casi nunca", s: 0 },
+          { ico: "⏳", text: "Un par de veces al día", s: 1 },
+          { ico: "⚡", text: "Muchas veces en cualquier pausa", s: 2 },
+          { ico: "🔁", text: "Lo guardo y lo reabro segundos después", s: 3 }
+        ]
+      },
+      {
+        tag: "LÍMITES REALES",
+        q: "¿Qué medidas tienes hoy para cuidar tu atención y sueño?",
+        roasts: [
+          "Excelentes barreras digitales activas.",
+          "Quitar notificaciones es un muy buen primer paso.",
+          "Solo en clase deja libres las madrugadas.",
+          "Dejar todo de fábrica favorece por completo a la app."
+        ],
+        opts: [
+          { ico: "🛡️", text: "Límites de tiempo y sin puntos rojos", s: 0 },
+          { ico: "🔕", text: "Silencié alertas de varias apps", s: 1 },
+          { ico: "📚", text: "Solo No Molestar cuando estudio", s: 2 },
+          { ico: "⚙️", text: "Todo tal como viene de fábrica", s: 3 }
+        ]
+      }
+    ];
+
+    let student = {};
+    let curQ = 0;
+    let ans = new Array(QUESTIONS.length).fill(null);
+    let wrapData = null;
+
+    const setupView = document.getElementById("setupView");
+    const quizView = document.getElementById("quizView");
+    const resultView = document.getElementById("resultView");
+    const qStage = document.getElementById("qStage");
+
+    document.getElementById("startBtn").onclick = () => {
+      const n = document.getElementById("inName").value.trim();
+      if (!n) {
+        document.getElementById("errText").textContent = "Escribe tu nombre para que salga grande en tu Wrap.";
+        document.getElementById("inName").focus();
+        playTone(300, 0.1, "sawtooth", 0.15);
+        return;
+      }
+      document.getElementById("errText").textContent = "";
+      student = {
+        name: n,
+        age: document.getElementById("inAge").value,
+        career: document.getElementById("inCareer").value,
+        cuatri: selectedCuatri,
+        topApp: document.getElementById("inApp").value
+      };
+      setupView.classList.add("hidden");
+      quizView.classList.remove("hidden");
+      playTone(660, 0.1, "triangle", 0.22);
+      renderQ(true);
+    };
+
+    function renderQ(animate = true) {
+      const q = QUESTIONS[curQ];
+      const rem = QUESTIONS.length - curQ;
+      document.getElementById("zeigarnikHook").textContent =
+        rem === 1 ? "Última pregunta para destapar tu Wrap" : `Faltan ${rem} pasos para ver cómo controlan tu atención`;
+      document.getElementById("qTag").textContent = q.tag;
+      document.getElementById("qFill").style.width = `${((curQ + 1) / QUESTIONS.length) * 100}%`;
+      document.getElementById("qTitle").textContent = q.q;
+      document.getElementById("prevBtn").disabled = curQ === 0;
+
+      if (animate) {
+        qStage.classList.remove("q-exit", "q-enter");
+        void qStage.offsetWidth;
+        qStage.classList.add("q-enter");
+      }
+
+      const wrap = document.getElementById("qOptions");
+      wrap.innerHTML = "";
+      q.opts.forEach((o, i) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "opt-tile" + (ans[curQ] === i ? " picked" : "");
+        btn.innerHTML = `<span class="opt-emoji">${o.ico}</span><span class="opt-txt">${o.text}</span>`;
+        btn.onclick = () => {
+          ans[curQ] = i;
+          wrap.querySelectorAll(".opt-tile").forEach((el) => el.classList.remove("picked"));
+          btn.classList.add("picked");
+          playTone(o.s >= 2 ? 440 : 720, 0.09, "triangle", 0.22);
+
+          const rx = document.getElementById("qReaction");
+          rx.classList.remove("hidden");
+          rx.textContent = q.roasts[i];
+
+          setTimeout(() => {
+            qStage.classList.remove("q-enter");
+            qStage.classList.add("q-exit");
+            setTimeout(() => {
+              rx.classList.add("hidden");
+              if (curQ < QUESTIONS.length - 1) {
+                curQ++;
+                renderQ(true);
+              } else {
+                showResult();
+              }
+            }, 260);
+          }, 420);
+        };
+        wrap.appendChild(btn);
+      });
+    }
+
+    document.getElementById("prevBtn").onclick = () => {
+      if (curQ > 0) {
+        curQ--;
+        document.getElementById("qReaction").classList.add("hidden");
+        renderQ(true);
+      }
+    };
+
+    function confetti() {
+      const c = document.getElementById("fxCanvas");
+      const ctx = c.getContext("2d");
+      c.width = window.innerWidth; c.height = window.innerHeight;
+      const pts = Array.from({ length: 52 }, () => ({
+        x: c.width / 2, y: c.height * 0.4,
+        vx: (Math.random() - 0.5) * 16, vy: (Math.random() - 0.85) * 16,
+        r: 4 + Math.random() * 5,
+        c: ["#C1F91E", "#121212", "#FF3B30"][Math.floor(Math.random() * 3)],
+        life: 64
+      }));
+      (function draw() {
+        ctx.clearRect(0, 0, c.width, c.height);
+        let live = false;
+        pts.forEach((p) => {
+          if (p.life <= 0) return;
+          live = true; p.x += p.vx; p.y += p.vy; p.vy += 0.35; p.life--;
+          ctx.fillStyle = p.c; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+        });
+        if (live) requestAnimationFrame(draw);
+        else ctx.clearRect(0, 0, c.width, c.height);
+      })();
+    }
+
+    function showResult() {
+      const scores = ans.map((idx, i) => QUESTIONS[i].opts[idx ?? 0].s);
+      const pts = scores.reduce((a, b) => a + b, 0);
+      const maxPts = QUESTIONS.length * 3;
+      const pct = Math.round((pts / maxPts) * 100);
+
+      const names = ["Scroll Infinito", "Autoplay", "Puntos Rojos", "Pull-to-Refresh", "Las Rachas"];
+      let topIdx = 0, topVal = -1;
+      for (let i = 0; i < 5; i++) {
+        if (scores[i] > topVal) { topVal = scores[i]; topIdx = i; }
+      }
+      const topTrap = names[topIdx];
+
+      let archetype = "Modo Casino Nocturno";
+      let shortNote = "Varios disparadores trabajan juntos para alargar tus sesiones sin que lo notes.";
+      if (pct <= 25) {
+        archetype = "Mente Blindada";
+        shortNote = "Tú marcas la pausa. Casi ningún truco visual logra retenerte de más.";
+      } else if (pct <= 52) {
+        archetype = "Atención Distraída";
+        shortNote = "Conservas control general, pero 1 o 2 mecanismos específicos te roban tiempo nocturno.";
+      } else if (pct <= 78) {
+        archetype = "Piloto Automático";
+        shortNote = "Tu pulgar desbloquea y desliza por reflejo antes de tomar una decisión consciente.";
+      }
+
+      const whyExplanations = [
+        `Tu puntaje (${pct}%) se dispara sobre todo por el Scroll Infinito en ${student.topApp}: al eliminar pausas visuales, tu cerebro mantiene abierta la anticipación de dopamina hasta tarde.`,
+        `Obtuviste ${pct}% principalmente por el Autoplay: las cuentas regresivas de 5 segundos aprovechan tu cansancio nocturno para hacerte ver más sin decidir.`,
+        `El ${pct}% refleja el peso de los Puntos Rojos en tu pantalla: entras a aplicaciones vacías solo por aliviar la tensión visual de la bolita roja.`,
+        `Con ${pct}%, tu reflejo principal es jalar el Pull-to-Refresh: tu cerebro busca esa microsorpresa variable exactamente igual que frente a una palanca.`,
+        `Tu ${pct}% viene liderado por Las Rachas: el miedo a volver a cero te hace entrar incluso de madrugada solo para cuidar un número.`
+      ];
+
+      const actionPlans = [
+        [
+          "Activa límite diario de 25 min en " + student.topApp + ".",
+          "Enciende escala de grises después de las 11:00 PM.",
+          "Carga tu celular fuera del alcance de tu cama."
+        ],
+        [
+          "Desactiva hoy la reproducción automática en streaming y YouTube.",
+          "Cierra la app apenas aparezca el contador de 5 segundos.",
+          "Define de antemano cuántos capítulos quieres ver antes de abrir."
+        ],
+        [
+          "Apaga los globos numéricos rojos en ajustes de notificaciones.",
+          "Saca las redes sociales de la primera pantalla de inicio.",
+          "Silencia chats grupales o alertas promocionales."
+        ],
+        [
+          "Si jalas el feed una vez y no hay nada nuevo, sal en ese segundo.",
+          "Cambia tus apps más adictivas a una carpeta en la última página.",
+          "Deja de usarlas como relleno en filas o esperas de 1 minuto."
+        ],
+        [
+          "Elige tu racha más esclavizante y déjala morir a propósito hoy.",
+          "Desactiva recordatorios nocturnos de apps de racha.",
+          "Observa que al volver a cero no pasa absolutamente nada."
+        ]
+      ];
+
+      wrapData = {
+        ...student,
+        pct, pts, maxPts, scores,
+        archetype, shortNote, topTrap,
+        why: whyExplanations[topIdx],
+        steps: actionPlans[topIdx]
+      };
+
+      // Save quietly to local database for private Admin only
+      try {
+        const list = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        list.push({
+          timestamp: new Date().toISOString(),
+          ...student, pts, pct, profile: archetype,
+          breakdown: { scroll: scores[0], autoplay: scores[1], reddots: scores[2], refresh: scores[3], streaks: scores[4] }
+        });
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      } catch {}
+
+      quizView.classList.add("hidden");
+      resultView.classList.remove("hidden");
+      playTone(760, 0.12, "triangle", 0.25);
+      setTimeout(() => playTone(980, 0.15, "triangle", 0.22), 90);
+      confetti();
+
+      document.getElementById("wrapBigName").textContent = student.name.toUpperCase();
+      document.getElementById("wrapCareerLine").textContent = `${student.career} · ${student.cuatri} Cuatri · ${student.age} años`;
+      document.getElementById("wrapPct").textContent = `${pct}%`;
+      document.getElementById("wrapArchetype").textContent = archetype;
+      document.getElementById("wrapShortNote").textContent = shortNote;
+      document.getElementById("wrapTopTrap").textContent = topTrap;
+      document.getElementById("whyText").textContent = whyExplanations[topIdx];
+
+      const planEl = document.getElementById("actionPlan");
+      planEl.innerHTML = "";
+      actionPlans[topIdx].forEach((txt, idx) => {
+        const d = document.createElement("div");
+        d.className = "plan-step";
+        d.innerHTML = `<span class="plan-num">${idx + 1}</span><span>${txt}</span>`;
+        planEl.appendChild(d);
+      });
+
+      const barsEl = document.getElementById("barsWrap");
+      barsEl.innerHTML = "";
+      names.forEach((n, idx) => {
+        const v = Math.round((scores[idx] / 3) * 100);
+        const div = document.createElement("div");
+        div.className = "bar-item";
+        div.innerHTML = `
+          <div class="bar-head"><span>${n}</span><span>${v}%</span></div>
+          <div class="bar-bg"><div class="bar-fg" style="width:0%; background:${scores[idx] === 3 ? '#FF3B30' : '#121212'};"></div></div>
+        `;
+        barsEl.appendChild(div);
+        setTimeout(() => (div.querySelector(".bar-fg").style.width = `${v}%`), 90 + idx * 80);
+      });
+    }
+
+    document.getElementById("retryBtn").onclick = () => {
+      curQ = 0;
+      ans = new Array(QUESTIONS.length).fill(null);
+      resultView.classList.add("hidden");
+      setupView.classList.remove("hidden");
+    };
+
+    /* --- 4. COMPLETE 1080x1920 TRANSPARENT ROBOT STORY WRAPPED PNG GENERATOR --- */
+    document.getElementById("downloadWrapBtn").onclick = () => {
+      if (!wrapData) return;
+      const robot = new Image();
+      robot.src = "../assets/maestro-card.png";
+
+      const renderPng = (hasImg) => {
+        const c = document.createElement("canvas");
+        c.width = 1080; c.height = 1920;
+        const ctx = c.getContext("2d");
+
+        // Vibrant Editorial Obsidian Card
+        ctx.fillStyle = "#121212";
+        ctx.fillRect(0, 0, 1080, 1920);
+
+        const g = ctx.createRadialGradient(840, 320, 40, 840, 320, 560);
+        g.addColorStop(0, "rgba(193, 249, 30, 0.36)");
+        g.addColorStop(1, "rgba(193, 249, 30, 0)");
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, 1080, 1920);
+
+        // PROMINENT TOP BRAND HEADER: LOGO + BIG WORDMARK
+        ctx.fillStyle = "#35AAB9";
+        ctx.beginPath(); ctx.roundRect(72, 76, 86, 62, 14); ctx.fill();
+        ctx.fillStyle = "#233133";
+        ctx.beginPath(); ctx.roundRect(82, 85, 52, 44, 8); ctx.fill();
+        ctx.strokeStyle = "#C1F91E"; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.moveTo(88, 107); ctx.quadraticCurveTo(100, 95, 112, 107); ctx.quadraticCurveTo(124, 119, 130, 107); ctx.stroke();
+
+        ctx.fillStyle = "#C1F91E";
+        ctx.font = "800 40px Plus Jakarta Sans, sans-serif";
+        ctx.fillText("SIN TANTO ROLLO WRAPPED", 180, 118);
+
+        // HUGE STUDENT NAME
+        ctx.fillStyle = "#FFFFFF";
+        ctx.font = "800 84px Plus Jakarta Sans, sans-serif";
+        ctx.fillText(wrapData.name.toUpperCase(), 72, 265);
+
+        ctx.fillStyle = "#C1F91E";
+        ctx.font = "600 32px Inter, sans-serif";
+        ctx.fillText(`${wrapData.career} · ${wrapData.cuatri} Cuatri`, 72, 318);
+
+        // HERO VISUAL SECTION WITH TRANSPARENT ROBOT DIRECTLY ON DARK SURFACE (NO WHITE BOX!)
+        ctx.fillStyle = "rgba(255, 255, 255, 0.06)";
+        ctx.beginPath(); ctx.roundRect(72, 370, 936, 460, 42); ctx.fill();
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.14)"; ctx.lineWidth = 2; ctx.stroke();
+
+        ctx.fillStyle = "#FFFFFF";
+        ctx.font = "800 175px Plus Jakarta Sans, sans-serif";
+        ctx.fillText(`${wrapData.pct}%`, 116, 565);
+
+        ctx.fillStyle = "#A8ABB3";
+        ctx.font = "700 24px Inter, sans-serif";
+        ctx.fillText("ENGANCHE CON EL CELULAR", 120, 615);
+
+        ctx.fillStyle = "#C1F91E";
+        ctx.beginPath(); ctx.roundRect(116, 655, 440, 64, 18); ctx.fill();
+        ctx.fillStyle = "#121212";
+        ctx.font = "800 32px Plus Jakarta Sans, sans-serif";
+        ctx.fillText(wrapData.archetype, 142, 698);
+
+        if (hasImg) {
+          // Pure transparent robot drawn directly without any box!
+          ctx.drawImage(robot, 585, 388, 390, 375);
+        }
+
+        // CLEAR BAR CHART PANEL
+        ctx.fillStyle = "rgba(255, 255, 255, 0.06)";
+        ctx.beginPath(); ctx.roundRect(72, 865, 936, 470, 38); ctx.fill();
+
+        ctx.fillStyle = "#FFFFFF";
+        ctx.font = "800 30px Plus Jakarta Sans, sans-serif";
+        ctx.fillText("RADIOGRAFÍA DE TUS HÁBITOS", 116, 932);
+
+        const barNames = ["Scroll Infinito", "Autoplay", "Puntos Rojos", "Pull-to-Refresh", "Las Rachas"];
+        barNames.forEach((bn, idx) => {
+          const y = 995 + idx * 66;
+          const v = Math.round((wrapData.scores[idx] / 3) * 100);
+          ctx.fillStyle = "#FFFFFF";
+          ctx.font = "600 24px Inter, sans-serif";
+          ctx.fillText(bn, 116, y);
+          ctx.fillStyle = "#C1F91E";
+          ctx.fillText(`${v}%`, 905, y);
+
+          ctx.fillStyle = "rgba(255,255,255,0.12)";
+          ctx.beginPath(); ctx.roundRect(116, y + 12, 845, 12, 6); ctx.fill();
+          ctx.fillStyle = wrapData.scores[idx] === 3 ? "#FF3B30" : "#C1F91E";
+          ctx.beginPath(); ctx.roundRect(116, y + 12, Math.max(16, Math.round(8.45 * v)), 12, 6); ctx.fill();
+        });
+
+        // WHY + ACTION PLAN PANEL
+        ctx.fillStyle = "#C1F91E";
+        ctx.beginPath(); ctx.roundRect(72, 1370, 936, 395, 38); ctx.fill();
+
+        ctx.fillStyle = "#121212";
+        ctx.font = "800 28px Plus Jakarta Sans, sans-serif";
+        ctx.fillText(`POR QUÉ TE SALIÓ ESTO · ${wrapData.topTrap.toUpperCase()}`, 116, 1435);
+
+        ctx.font = "600 24px Inter, sans-serif";
+        const words = wrapData.why.split(" ");
+        let ln = "", ly = 1485;
+        words.forEach((w) => {
+          const test = ln + w + " ";
+          if (ctx.measureText(test).width > 840) {
+            ctx.fillText(ln.trim(), 116, ly);
+            ln = w + " "; ly += 32;
+          } else ln = test;
+        });
+        if (ln) { ctx.fillText(ln.trim(), 116, ly); ly += 48; }
+
+        ctx.font = "800 24px Plus Jakarta Sans, sans-serif";
+        ctx.fillText("QUÉ HACER HOY:", 116, ly);
+        ly += 36;
+        ctx.font = "600 22px Inter, sans-serif";
+        wrapData.steps.slice(0, 2).forEach((st, idx) => {
+          ctx.fillText(`${idx + 1}. ${st}`, 116, ly);
+          ly += 34;
+        });
+
+        ctx.fillStyle = "#8B8F96";
+        ctx.font = "600 22px Inter, sans-serif";
+        ctx.fillText("La letra chiquita de internet · Proyecto UTVCO · #SinTantoRollo", 180, 1845);
+
+        const a = document.createElement("a");
+        a.download = `wrap-${wrapData.name.toLowerCase().replace(/\s+/g, "-")}-utvco.png`;
+        a.href = c.toDataURL("image/png");
+        a.click();
+        playTone(840, 0.1, "triangle", 0.22);
+        document.getElementById("dlStatus").textContent = "¡Listo! Tu imagen Wrap sin fondos blancos ya se descargó.";
+      };
+
+      robot.onload = () => renderPng(true);
+      robot.onerror = () => renderPng(false);
+    };
+  </script>
+</body>
+</html>

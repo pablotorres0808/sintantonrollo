@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel Privado de Métricas — Sin Tanto Rollo</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 56'%3E%3Crect x='6' y='12' width='52' height='36' rx='8' fill='%2335AAB9' stroke='%23121212' stroke-width='2.5'/%3E%3Crect x='12' y='17' width='32' height='26' rx='5' fill='%23233133' stroke='%23121212' stroke-width='2'/%3E%3Ccircle cx='23' cy='28' r='3.5' fill='%2382E8F5'/%3E%3Ccircle cx='35' cy='28' r='3.5' fill='%2382E8F5'/%3E%3Cpath d='M25 35 Q29 38 33 35' stroke='%2382E8F5' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3Crect x='48' y='38' width='6' height='4' rx='1' fill='%237D878E' stroke='%23121212' stroke-width='1.5'/%3E%3C/svg%3E" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#FEFEFE; --card:#F3F4F6; --ink:#121212; --muted:#62666D; --lime:#C1F91E; --border:rgba(18,18,18,0.1); }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--bg); color:var(--ink); font-family:'Inter', sans-serif; padding:42px 28px; }
+    h1, h2, h3 { font-family:'Plus Jakarta Sans', sans-serif; letter-spacing:-0.03em; }
+    .wrap { max-width:1060px; margin:0 auto; }
+    .lock-card { max-width:420px; margin:90px auto; background:#FFF; border:1px solid var(--border); border-radius:28px; padding:34px; box-shadow:0 16px 40px rgba(0,0,0,0.06); }
+    input { width:100%; padding:14px 16px; border-radius:14px; border:1.5px solid var(--border); margin:16px 0; font-size:16px; }
+    .btn { padding:14px 24px; border-radius:999px; background:var(--ink); color:#FFF; font-weight:700; border:none; cursor:pointer; }
+    .btn:hover { background:var(--lime); color:var(--ink); }
+    .grid3 { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px,1fr)); gap:18px; margin:24px 0; }
+    .kpi { background:var(--card); border-radius:24px; padding:24px; border:1px solid var(--border); }
+    .hidden { display:none !important; }
+    .row-bar { margin-bottom:14px; }
+    .bar-bg { height:10px; background:#E5E7EB; border-radius:99px; overflow:hidden; margin-top:6px; }
+    .bar-fg { height:100%; background:var(--ink); border-radius:99px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div id="lockScreen" class="lock-card">
+      <h2 style="font-size:24px;">Acceso Privado del Equipo</h2>
+      <p style="font-size:14px; color:var(--muted); margin-top:6px;">Ingresa la clave para ver métricas UTVCO y exportar el CSV.</p>
+      <input type="password" id="pinInput" placeholder="Clave del proyecto" />
+      <button type="button" class="btn" id="unlockBtn" style="width:100%;">Entrar al panel</button>
+      <p id="pinErr" style="color:#FF3B30; font-size:13px; margin-top:10px;"></p>
+    </div>
+
+    <div id="dashScreen" class="hidden">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;">
+        <div>
+          <h1 style="font-size:34px;">Panel de Evidencia — UTVCO</h1>
+          <p style="font-size:14px; color:var(--muted);">Solo visible para administradores del proyecto.</p>
+        </div>
+        <div style="display:flex; gap:10px;">
+          <button type="button" class="btn" id="exportCsvBtn">Descargar CSV Completo ↓</button>
+          <button type="button" class="btn" id="clearBtn" style="background:#EEE; color:#121212;">Limpiar datos</button>
+        </div>
+      </div>
+
+      <div class="grid3">
+        <div class="kpi"><div style="font-size:46px; font-weight:800;" id="kTotal">0</div><div style="font-size:13px; color:var(--muted);">Alumnos evaluados</div></div>
+        <div class="kpi" style="background:var(--lime);"><div style="font-size:46px; font-weight:800;" id="kAvg">0%</div><div style="font-size:13px;">Enganche promedio</div></div>
+        <div class="kpi"><div style="font-size:32px; font-weight:800;" id="kTrap">—</div><div style="font-size:13px; color:var(--muted);">Trampa dominante</div></div>
+      </div>
+
+      <div class="kpi" style="background:#FFF; margin-top:20px;">
+        <h3 style="margin-bottom:16px;">Participación por Carrera UTVCO</h3>
+        <div id="careerChart"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PASS = "str2026";
+    const STORAGE_KEY = "str_utvco_wrapped_v5";
+
+    const unlock = () => {
+      document.getElementById("lockScreen").classList.add("hidden");
+      document.getElementById("dashScreen").classList.remove("hidden");
+      loadMetrics();
+    };
+
+    if (new URLSearchParams(location.search).get("key") === PASS) unlock();
+
+    document.getElementById("unlockBtn").onclick = () => {
+      if (document.getElementById("pinInput").value.trim() === PASS) unlock();
+      else document.getElementById("pinErr").textContent = "Clave incorrecta.";
+    };
+
+    function getRows() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); } catch { return []; }
+    }
+
+    function loadMetrics() {
+      const list = getRows();
+      document.getElementById("kTotal").textContent = list.length;
+      if (!list.length) {
+        document.getElementById("careerChart").textContent = "Sin registros aún.";
+        return;
+      }
+      const avg = Math.round(list.reduce((a, b) => a + b.pct, 0) / list.length);
+      document.getElementById("kAvg").textContent = `${avg}%`;
+
+      const traps = { Scroll: 0, Autoplay: 0, "Ptos Rojos": 0, Refresh: 0, Rachas: 0 };
+      const careers = {};
+      list.forEach((r) => {
+        traps.Scroll += r.breakdown.scroll;
+        traps.Autoplay += r.breakdown.autoplay;
+        traps["Ptos Rojos"] += r.breakdown.reddots;
+        traps.Refresh += r.breakdown.refresh;
+        traps.Rachas += r.breakdown.streaks;
+        careers[r.career] = (careers[r.career] || 0) + 1;
+      });
+      document.getElementById("kTrap").textContent = Object.entries(traps).sort((a, b) => b[1] - a[1])[0][0];
+
+      const cc = document.getElementById("careerChart");
+      cc.innerHTML = "";
+      Object.entries(careers).sort((a, b) => b[1] - a[1]).forEach(([c, cnt]) => {
+        const pct = Math.round((cnt / list.length) * 100);
+        const div = document.createElement("div");
+        div.className = "row-bar";
+        div.innerHTML = `
+          <div style="display:flex; justify-content:space-between; font-size:14px; font-weight:600;">
+            <span>${c}</span><span>${cnt} (${pct}%)</span>
+          </div>
+          <div class="bar-bg"><div class="bar-fg" style="width:${pct}%;"></div></div>
+        `;
+        cc.appendChild(div);
+      });
+    }
+
+    document.getElementById("exportCsvBtn").onclick = () => {
+      const list = getRows();
+      if (!list.length) { alert("Sin registros aún."); return; }
+      const h = ["fecha","nombre","edad","carrera_utvco","cuatrimestre","app","puntos","porcentaje","perfil","scroll","autoplay","puntos_rojos","pull_refresh","rachas"];
+      const r = list.map((x) => [x.timestamp,`"${x.name}"`,x.age,`"${x.career}"`,x.cuatri,x.topApp,x.pts,x.pct,`"${x.profile}"`,x.breakdown.scroll,x.breakdown.autoplay,x.breakdown.reddots,x.breakdown.refresh,x.breakdown.streaks].join(","));
+      const blob = new Blob([[h.join(","), ...r].join("\n")], { type:"text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "sin-tanto-rollo-utvco-privado.csv";
+      a.click();
+    };
+
+    document.getElementById("clearBtn").onclick = () => {
+      if (confirm("¿Borrar todos los registros guardados?")) {
+        localStorage.removeItem(STORAGE_KEY);
+        loadMetrics();
+      }
+    };
+  </script>
+</body>
+</html>

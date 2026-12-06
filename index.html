@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sin Tanto Rollo — Ingeniería Social Multimillonaria</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 56'%3E%3Crect x='6' y='12' width='52' height='36' rx='8' fill='%2335AAB9' stroke='%23121212' stroke-width='2.5'/%3E%3Crect x='12' y='17' width='32' height='26' rx='5' fill='%23233133' stroke='%23121212' stroke-width='2'/%3E%3Ccircle cx='23' cy='28' r='3.5' fill='%2382E8F5'/%3E%3Ccircle cx='35' cy='28' r='3.5' fill='%2382E8F5'/%3E%3Cpath d='M25 35 Q29 38 33 35' stroke='%2382E8F5' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3Crect x='48' y='38' width='6' height='4' rx='1' fill='%237D878E' stroke='%23121212' stroke-width='1.5'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FEFEFE;
+      --card: #F3F4F6;
+      --card-warm: #F9F9F6;
+      --card-white: #FFFFFF;
+      --ink: #121212;
+      --muted: #62666D;
+      --lime: #C1F91E;
+      --red: #FF3B30;
+      --border: rgba(18, 18, 18, 0.08);
+      --shadow: 0 12px 32px rgba(18, 18, 18, 0.05);
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --radius: 28px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.48;
+      overflow-x: clip;
+    }
+
+    h1, h2, h3, .display {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      letter-spacing: -0.03em;
+    }
+
+    /* Sticky Navbar */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(254, 254, 254, 0.88);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      width: 100%;
+      padding: 13px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 16px;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .sound-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .sound-btn.active {
+      background: var(--lime);
+      border-color: rgba(18, 18, 18, 0.2);
+    }
+
+    /* Meta Social-Engineering Red Dot Hook inside Nav CTA */
+    .nav-cta-quiz {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--bg);
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      position: relative;
+      transition: transform 0.2s var(--ease), background 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-cta-quiz:hover {
+      background: var(--lime);
+      color: var(--ink);
+      transform: translateY(-1px);
+    }
+
+    @keyframes pingPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.18); }
+    }
+
+    .hook-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--red);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      animation: pingPulse 1.6s ease-in-out infinite;
+    }
+
+    /* Main Container 100% Fluid */
+    main {
+      width: 100%;
+      padding: 86px 28px 72px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .bento-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .bento {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 30px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+    }
+
+    .bento:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 44px rgba(18, 18, 18, 0.08);
+    }
+
+    .bento.white { background: var(--card-white); }
+    .bento.warm { background: var(--card-warm); }
+    .bento.lime { background: var(--lime); }
+    .bento.dark { background: var(--ink); color: var(--bg); }
+
+    .span-12 { grid-column: span 12; }
+    .span-7 { grid-column: span 7; }
+    .span-6 { grid-column: span 6; }
+    .span-5 { grid-column: span 5; }
+    .span-4 { grid-column: span 4; }
+
+    /* HERO BENTO */
+    .hero-bento {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 28px;
+      align-items: center;
+      padding: 42px 46px;
+      background: linear-gradient(135deg, #FFFFFF 0%, #F5F6F8 100%);
+    }
+
+    .hero-eyebrow-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      border-bottom: 2px solid var(--lime);
+      padding-bottom: 5px;
+      margin-bottom: 18px;
+    }
+
+    .hero-bento h1 {
+      font-size: clamp(38px, 5vw, 68px);
+      line-height: 1.01;
+      margin-bottom: 16px;
+    }
+
+    .hero-bento h1 span {
+      background: linear-gradient(transparent 58%, var(--lime) 58%, var(--lime) 94%, transparent 94%);
+      padding: 0 4px;
+    }
+
+    .hero-sub {
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 560px;
+      margin-bottom: 28px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 15px 28px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--bg);
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: none;
+      transition: transform 0.25s var(--ease), background 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--lime);
+      color: var(--ink);
+      transform: scale(1.03);
+    }
+
+    .btn-soft {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 15px 24px;
+      border-radius: 999px;
+      background: var(--card-white);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 15px;
+      text-decoration: none;
+      transition: background 0.2s ease;
+    }
+
+    .btn-soft:hover { background: var(--lime); }
+
+    .hero-robot-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    @keyframes gentleHover {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-9px); }
+    }
+
+    .hero-robot-img {
+      width: 100%;
+      max-width: 340px;
+      height: auto;
+      animation: gentleHover 4s ease-in-out infinite;
+    }
+
+    .meta-hook-caption {
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* MOVING HORIZONTAL PLATFORMS MARQUEE (Seamless sliding cards showing what each platform does to your brain) */
+    .platforms-bento {
+      padding: 28px 0 32px;
+      background: var(--card-white);
+    }
+
+    .platforms-header {
+      padding: 0 32px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .marquee-viewport {
+      width: 100%;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .marquee-viewport::before,
+    .marquee-viewport::after {
+      content: "";
+      position: absolute;
+      top: 0; bottom: 0;
+      width: 64px;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .marquee-viewport::before { left: 0; background: linear-gradient(90deg, #FFFFFF, transparent); }
+    .marquee-viewport::after { right: 0; background: linear-gradient(270deg, #FFFFFF, transparent); }
+
+    @keyframes slideTrack {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 16px;
+      width: max-content;
+      padding: 6px 16px;
+      animation: slideTrack 34s linear infinite;
+    }
+
+    .marquee-viewport:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    .app-slide-card {
+      width: 310px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease, box-shadow 0.32s ease, border-color 0.25s ease;
+    }
+
+    .app-slide-card:hover {
+      transform: translateY(-10px) scale(1.035);
+      background: var(--lime);
+      border-color: #121212;
+      box-shadow: 0 22px 44px -10px rgba(18, 18, 18, 0.22);
+      z-index: 3;
+    }
+
+    .app-slide-card:active {
+      transform: scale(0.97);
+    }
+
+    .app-slide-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .app-slide-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+      flex-shrink: 0;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+    }
+
+    .app-slide-card:hover .app-slide-icon {
+      transform: scale(1.16) rotate(-5deg);
+      box-shadow: 0 10px 22px rgba(18, 18, 18, 0.16);
+    }
+
+    /* App Detail Modal */
+    .app-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 18, 18, 0.65);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 9999;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .app-modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .app-modal-card {
+      width: 100%;
+      max-width: 400px;
+      background: #FFFFFF;
+      border: 2px solid #121212;
+      border-radius: 28px;
+      padding: 28px 24px 24px;
+      position: relative;
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.3);
+      transform: scale(0.84) translateY(18px);
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      text-align: center;
+    }
+
+    .app-modal-backdrop.open .app-modal-card {
+      transform: scale(1) translateY(0);
+    }
+
+    @keyframes appLogoPop {
+      0% { transform: scale(0.45) rotate(-12deg); opacity: 0; }
+      65% { transform: scale(1.12) rotate(4deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+
+    .app-modal-logo {
+      width: 88px;
+      height: 88px;
+      margin: 0 auto 16px;
+      border-radius: 24px;
+      background: var(--lime);
+      border: 2px solid #121212;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 28px rgba(18, 18, 18, 0.14);
+    }
+
+    .app-modal-backdrop.open .app-modal-logo {
+      animation: appLogoPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    .app-modal-logo svg {
+      width: 48px;
+      height: 48px;
+    }
+
+    .app-modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--card);
+      font-size: 20px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .app-modal-close:hover {
+      background: var(--lime);
+      transform: scale(1.08);
+    }
+
+    .app-slide-name {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 18px;
+    }
+
+    .app-slide-brain {
+      font-size: 13.5px;
+      color: #2B2D32;
+      line-height: 1.45;
+    }
+
+    /* VARIED CARD HEADER TREATMENTS (ZERO REPETITIVE CORNER PILLS) */
+    .hdr-editorial {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+    }
+
+    .hdr-num {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 36px;
+      line-height: 1;
+      color: var(--ink);
+    }
+
+    .hdr-side-bar {
+      border-left: 4px solid var(--ink);
+      padding-left: 16px;
+      margin-bottom: 16px;
+    }
+
+    .hdr-dark-invert {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    /* Transparent Sprite Showcase */
+    .sprite-stage {
+      width: 100%;
+      margin-top: 12px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .sprite-stage img {
+      width: 100%;
+      max-width: 470px;
+      height: auto;
+      display: block;
+    }
+
+    /* Color Swatch Visual Bullets (Zero hex jargon!) */
+    .swatch-inline {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .sw-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .sw-circle {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+    }
+
+    /* INTERACTIVE MINI LABS (With crisp SVG icons, ZERO emojis) */
+    .demo-area {
+      height: 175px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .app-icon-ios {
+      width: 74px;
+      height: 74px;
+      border-radius: 20px;
+      background: #FFFFFF;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.2s var(--ease);
+    }
+
+    .app-icon-ios:hover { transform: scale(1.07); }
+
+    .badge-red {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--red);
+      color: #FFF;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(255, 59, 48, 0.4);
+      transition: all 0.2s var(--ease);
+    }
+
+    .badge-red.cleared { background: var(--lime); color: var(--ink); box-shadow: none; }
+
+    .ptr-phone {
+      width: 100%;
+      max-width: 260px;
+      height: 165px;
+      border-radius: 22px;
+      background: #E8EAEE;
+      border: 1px solid rgba(18, 18, 18, 0.14);
+      overflow: hidden;
+      position: relative;
+      touch-action: none;
+      user-select: none;
+      cursor: grab;
+    }
+
+    .ptr-phone:active { cursor: grabbing; }
+
+    .ptr-top {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    @keyframes spinArc { to { transform: rotate(360deg); } }
+    .loader-arc {
+      width: 22px; height: 22px;
+      border-radius: 50%;
+      border: 2.5px solid rgba(18, 18, 18, 0.15);
+      border-top-color: var(--ink);
+    }
+    .loader-arc.spin { animation: spinArc 0.6s linear infinite; }
+
+    .ptr-feed {
+      height: 100%;
+      background: #FFFFFF;
+      border-radius: 18px 18px 0 0;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .ptr-stub {
+      background: #F4F5F7;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .ios-switch {
+      width: 58px;
+      height: 32px;
+      border-radius: 999px;
+      background: var(--lime);
+      border: 1px solid rgba(18, 18, 18, 0.15);
+      position: relative;
+      cursor: pointer;
+      transition: background 0.25s ease;
+    }
+    .ios-switch.off { background: #3A3D42; }
+    .ios-knob {
+      position: absolute;
+      top: 3px; left: 28px;
+      width: 24px; height: 24px;
+      border-radius: 50%;
+      background: var(--ink);
+      transition: left 0.25s var(--ease), background 0.25s ease;
+    }
+    .ios-switch.off .ios-knob { left: 3px; background: #FFF; }
+
+    /* BOTTOM QUIZ BANNER BENTO */
+    .quiz-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+      padding: 40px 46px;
+    }
+
+    footer {
+      padding: 20px 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 960px) {
+      .span-7, .span-6, .span-5, .span-4 { grid-column: span 12; }
+      .hero-bento { grid-template-columns: 1fr; padding: 28px 22px; }
+      .quiz-banner { padding: 30px 22px; }
+      main { padding: 78px 14px 56px; }
+      .nav-wrap { padding: 12px 16px; }
+      .nav-cta-quiz span.hide-sm { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a href="/" class="brand">
+        <!-- Cabecita Robot TV SVG Únicamente -->
+        <svg width="34" height="30" viewBox="0 0 64 56" aria-hidden="true">
+          <line x1="24" y1="12" x2="17" y2="3" stroke="#121212" stroke-width="2.5" stroke-linecap="round" />
+          <circle cx="16" cy="3" r="2.2" fill="#7D878E" stroke="#121212" stroke-width="1.5" />
+          <line x1="40" y1="12" x2="47" y2="3" stroke="#121212" stroke-width="2.5" stroke-linecap="round" />
+          <circle cx="48" cy="3" r="2.2" fill="#7D878E" stroke="#121212" stroke-width="1.5" />
+          <rect x="6" y="12" width="52" height="36" rx="8" fill="#35AAB9" stroke="#121212" stroke-width="2.5" />
+          <rect x="12" y="17" width="32" height="26" rx="5" fill="#233133" stroke="#121212" stroke-width="2" />
+          <path d="M16 30 Q21 23 26 30 T36 30 T41 30" fill="none" stroke="#C1F91E" stroke-width="2.4" stroke-linecap="round" />
+          <circle cx="51" cy="23" r="2.8" fill="#7D878E" stroke="#121212" stroke-width="1.5" />
+          <circle cx="51" cy="32" r="2.8" fill="#7D878E" stroke="#121212" stroke-width="1.5" />
+          <rect x="48" y="38" width="6" height="4" rx="1" fill="#7D878E" stroke="#121212" stroke-width="1.5" />
+        </svg>
+        <span>Sin Tanto Rollo</span>
+      </a>
+
+      <div class="nav-actions">
+        <button type="button" id="soundToggle" class="sound-btn active">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          </svg>
+          <span>Sonido</span>
+        </button>
+
+        <!-- Gancho Visual Real: bolita roja pulsando en el CTA -->
+        <a href="/quiz/" class="nav-cta-quiz">
+          <span class="hook-dot">1</span>
+          <span>Haz tu Wrap <span class="hide-sm">UTVCO</span></span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ROW 1: HERO VISUAL FULL-WIDTH -->
+    <section class="bento-grid">
+      <div class="bento span-12 hero-bento">
+        <div>
+          <div class="hero-eyebrow-line">La letra chiquita de internet</div>
+          <h1>Ingeniería Social <span>Multimillonaria</span></h1>
+          <p class="hero-sub">
+            Descubre cómo cada deslizamiento, alerta roja y racha nocturna fue diseñada desde la programación hasta tu pantalla para capturar tu atención.
+          </p>
+          <div class="cta-row">
+            <a href="/quiz/" class="btn-primary">
+              <span>Descubrir mi perfil digital</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </a>
+            <button type="button" onclick="document.getElementById('experimentos').scrollIntoView({behavior:'smooth'})" class="btn-soft">Probar los trucos abajo</button>
+          </div>
+          <p class="meta-hook-caption">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FF3B30" stroke-width="2.5"><circle cx="12" cy="12" r="9"/></svg>
+            ¿Notaste que viste primero la bolita roja arriba a la derecha? Así empieza el truco.
+          </p>
+        </div>
+
+        <div class="hero-robot-wrap">
+          <img src="./assets/maestro-card.png" alt="Robot Sin Tanto Rollo" class="hero-robot-img" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ROW 2: MOVING HORIZONTAL PLATFORMS MARQUEE (OFFICIAL ACCURATE LOGOS + BRAIN EXPLANATION) -->
+    <section class="bento-grid">
+      <div class="bento span-12 platforms-bento">
+        <div class="platforms-header">
+          <div>
+            <h2 style="font-size:28px;">Cómo diseñan tu atención las principales plataformas</h2>
+            <p style="font-size:14px; color:var(--muted); margin-top:4px;">Pasa el cursor para detener la cinta y leer cómo actúa cada app sobre tu cerebro.</p>
+          </div>
+        </div>
+
+        <div class="marquee-viewport">
+          <div class="marquee-track" id="marqueeTrack"></div>
+        </div>
+        <div class="app-modal-backdrop" id="appModal" role="dialog" aria-modal="true" aria-labelledby="appModalTitle">
+          <div class="app-modal-card">
+            <button class="app-modal-close" id="appModalClose" aria-label="Cerrar">&times;</button>
+            <div class="app-modal-logo" id="appModalLogo"></div>
+            <div style="display:inline-block; font-size:11px; font-weight:800; letter-spacing:0.08em; background:#121212; color:#C1F91E; padding:4px 10px; border-radius:99px; margin-bottom:10px;">TRAMPA DE ATENCIÓN</div>
+            <h3 id="appModalTitle" style="font-size:26px; font-weight:800; margin-bottom:10px;"></h3>
+            <p id="appModalDesc" style="font-size:15.5px; line-height:1.55; color:#3A3D42;"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROW 3: TRANSPARENT 24FPS ANIMATED BENTO CARDS (NO CORNER PILLS, NO HEX JARGON) -->
+    <section class="bento-grid">
+      <!-- BENTO 01: Dopamina & Sueño -->
+      <div class="bento span-7 white">
+        <div class="hdr-editorial">
+          <span class="hdr-num">01</span>
+          <div>
+            <h2 style="font-size:26px;">Tu cerebro a la 1:40 AM</h2>
+            <p style="font-size:14px; color:var(--muted);">La dopamina no se dispara al ver el premio, sino esperando qué saldrá si deslizas otra vez. De noche la luz azul frena tu melatonina.</p>
+          </div>
+        </div>
+        <div class="sprite-stage">
+          <img id="bentoCerebroImg" src="./assets/seq-cerebro/element-00.png" alt="Robot explicando dopamina y sueño" />
+        </div>
+      </div>
+
+      <!-- BENTO 02: Palanca de Casino -->
+      <div class="bento span-5 lime">
+        <div class="hdr-side-bar">
+          <h2 style="font-size:26px;">La palanca portátil</h2>
+          <p style="font-size:14px; margin-top:6px;">
+            Cuando jalas hacia abajo para actualizar, imitas una máquina tragamonedas. Muchas apps ya tienen todo cargado, pero agregan medio segundo de espera falsa.
+          </p>
+        </div>
+        <div class="sprite-stage">
+          <img id="bentoCasinoImg" src="./assets/seq-casino/element-00.png" alt="Robot jalando palanca de casino" />
+        </div>
+      </div>
+
+      <!-- BENTO 03: Por qué usan estos colores -->
+      <div class="bento span-12 warm" style="display:grid; grid-template-columns: 1fr 1.1fr; gap:28px; align-items:center;">
+        <div>
+          <h2 style="font-size:32px; margin-bottom:14px;">Por qué usan estos colores en tu celular</h2>
+          <p style="font-size:15px; color:var(--muted); margin-bottom:18px;">
+            Ningún color está ahí por casualidad: las empresas los eligen porque disparan reflejos antiguos de alerta y calma visual.
+          </p>
+          <div style="display:flex; flex-direction:column; gap:14px;">
+            <div class="sw-item"><span class="sw-circle" style="background:#FF3B30;"></span> Rojo en avisos: el cerebro lo asocia a peligro y te obliga a limpiar la alerta.</div>
+            <div class="sw-item"><span class="sw-circle" style="background:#121212;"></span> Fondos oscuros: borran los bordes físicos y disimulan cuánto tiempo llevas.</div>
+            <div class="sw-item"><span class="sw-circle" style="background:#FF7A00;"></span> Flamas cálidas: representan energía viva que sientes perder si llega a cero.</div>
+          </div>
+        </div>
+        <div class="sprite-stage" style="margin-top:0;">
+          <img id="bentoColoresImg" src="./assets/seq-colores/element-00.png" alt="Robot explicando colores" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ROW 4: 3 EXPERIMENTOS INTERACTIVOS SIN EMOJIS -->
+    <section id="experimentos" class="bento-grid">
+      <div class="bento span-4 white">
+        <h3 style="font-size:21px; margin-bottom:6px;">El punto rojo insistente</h3>
+        <p style="font-size:13.5px; color:var(--muted);">Toca el ícono para limpiar el aviso.</p>
+        <div class="demo-area">
+          <div class="app-icon-ios" id="dotGlyph" role="button" tabindex="0">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="1.8">
+              <rect x="4" y="5" width="16" height="14" rx="3"/><path d="M4 7l8 6 8-6"/>
+            </svg>
+            <span class="badge-red" id="dotBadge">1</span>
+          </div>
+        </div>
+        <p id="dotFeedback" style="font-size:13px; color:var(--muted); font-weight:500;">
+          Al limpiarlo sientes alivio... mira qué ocurre un segundo después.
+        </p>
+      </div>
+
+      <div class="bento span-4 white">
+        <h3 style="font-size:21px; margin-bottom:6px;">Arrastra y suelta aquí</h3>
+        <p style="font-size:13.5px; color:var(--muted);">Jala hacia abajo para activar el cargador circular.</p>
+        <div class="demo-area">
+          <div class="ptr-phone" id="ptrPhone">
+            <div class="ptr-top" id="ptrTop">
+              <div class="loader-arc" id="ptrSpinner"></div>
+              <span id="ptrText" style="font-size:11px; font-weight:700;">SUELTA</span>
+            </div>
+            <div class="ptr-feed" id="ptrFeed">
+              <div style="font-size:11px; font-weight:700; display:flex; justify-content:space-between;">
+                <span>Inicio</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg>
+              </div>
+              <div class="ptr-stub">Publicación vista hace 8 min</div>
+              <div class="ptr-stub">Foto ya cargada antes</div>
+            </div>
+          </div>
+        </div>
+        <p id="ptrFeedback" style="font-size:13px; color:var(--muted); font-weight:500;">
+          Agarra la lista blanca y deslízala hacia abajo.
+        </p>
+      </div>
+
+      <div class="bento span-4 dark">
+        <div class="hdr-dark-invert">
+          <h3 style="font-size:21px;">Racha de medianoche</h3>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C1F91E" stroke-width="2"><path d="M12 2c.5 4-2 6.5-2 9.5a3.5 3.5 0 0 0 7 0c0-2.5-1.5-4.5-2-6.5 3 2 5 5.5 5 8.5a8 8 0 1 1-16 0c0-4 3-7.5 8-11.5z"/></svg>
+        </div>
+        <div class="demo-area" style="gap:14px;">
+          <div style="display:flex; align-items:center; gap:20px;">
+            <span class="display" id="streakNum" style="font-size:56px;">100</span>
+            <button type="button" class="ios-switch" id="streakToggle" aria-label="Apagar racha">
+              <span class="ios-knob"></span>
+            </button>
+          </div>
+          <span style="font-size:12px; color:#A8ABB3;" id="streakSub">23:58 PM · Faltan 2 minutos</span>
+        </div>
+        <p id="streakFeedback" style="font-size:13px; color:#A8ABB3;">
+          Apaga el interruptor para ver qué pasa si dejas caer tu racha hoy.
+        </p>
+      </div>
+    </section>
+
+    <!-- ROW 5: CALL TO ACTION TO DEDICATED /quiz/ PAGE -->
+    <section class="bento-grid">
+      <div class="bento span-12 lime quiz-banner">
+        <div>
+          <h2 style="font-size:clamp(28px, 3.6vw, 42px);">¿Qué tan atrapada está tu atención en la UTVCO?</h2>
+          <p style="font-size:16px; margin-top:6px;">
+            Entra al cuestionario visual de 60 segundos y llévate tu tarjeta <strong>Wrap personalizada</strong> con tu nombre, carrera y gráfica real.
+          </p>
+        </div>
+        <a href="/quiz/" class="btn-primary">
+          <span>Ir al Quiz y sacar mi Wrap</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      <span>Sin Tanto Rollo · La letra chiquita de internet.</span>
+      <span>Proyecto de Ingeniería Social en Software</span>
+    </footer>
+  </main>
+
+  <script>
+    /* --- 1. REAL AUDIBLE WEB AUDIO ENGINE (Unlocks & boosts output cleanly) --- */
+    let soundOn = true;
+    let audioCtx = null;
+
+    function playTone(freq, dur = 0.08, type = "triangle", gainVal = 0.22) {
+      if (!soundOn) return;
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!audioCtx) audioCtx = new Ctx();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        osc.frequency.exponentialRampToValueAtTime(freq * 1.12, now + dur);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(gainVal, now + 0.01);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + dur + 0.01);
+      } catch {}
+    }
+
+    document.getElementById("soundToggle").onclick = (e) => {
+      soundOn = !soundOn;
+      const btn = e.currentTarget;
+      btn.classList.toggle("active", soundOn);
+      btn.querySelector("span").textContent = soundOn ? "Sonido" : "Silencio";
+      if (soundOn) {
+        playTone(660, 0.09, "triangle", 0.22);
+        setTimeout(() => playTone(880, 0.1, "triangle", 0.18), 70);
+      }
+    };
+
+    /* --- 2. CONTINUOUS MOVING PLATFORMS MARQUEE WITH EXACT OFFICIAL LOGOS --- */
+    const PLATFORMS = [
+      {
+        name: "TikTok",
+        brain: "Mide cada milisegundo de pausa para servirte exactamente el video que libera tu siguiente dosis de dopamina.",
+        svg: `<svg width="30" height="30" viewBox="0 0 48 48"><path d="M34.1 14.3a9 9 0 0 1-5.8-7.4h-5.3v23.4a5.4 5.4 0 1 1-3.8-5.2v-5.5a10.9 10.9 0 1 0 9.1 10.7V18.3a14.2 14.2 0 0 0 8.2 2.6v-5.3a9 9 0 0 1-2.4-1.3z" fill="#25F4EE" transform="translate(-1.5,-1.5)"/><path d="M34.1 14.3a9 9 0 0 1-5.8-7.4h-5.3v23.4a5.4 5.4 0 1 1-3.8-5.2v-5.5a10.9 10.9 0 1 0 9.1 10.7V18.3a14.2 14.2 0 0 0 8.2 2.6v-5.3a9 9 0 0 1-2.4-1.3z" fill="#FE2C55" transform="translate(1.5,1.5)"/><path d="M34.1 14.3a9 9 0 0 1-5.8-7.4h-5.3v23.4a5.4 5.4 0 1 1-3.8-5.2v-5.5a10.9 10.9 0 1 0 9.1 10.7V18.3a14.2 14.2 0 0 0 8.2 2.6v-5.3a9 9 0 0 1-2.4-1.3z" fill="#121212"/></svg>`
+      },
+      {
+        name: "Instagram",
+        brain: "Combina alertas rojas de falsa urgencia en mensajes con Reels sin fin ni señal natural de descanso.",
+        svg: `<svg width="30" height="30" viewBox="0 0 48 48"><defs><linearGradient id="igM" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#FD5949"/><stop offset="50%" stop-color="#D6249F"/><stop offset="100%" stop-color="#285AEB"/></linearGradient></defs><rect x="6" y="6" width="36" height="36" rx="11" fill="url(#igM)"/><rect x="13" y="13" width="22" height="22" rx="7" fill="none" stroke="#FFF" stroke-width="3"/><circle cx="24" cy="24" r="5" fill="none" stroke="#FFF" stroke-width="3"/><circle cx="31" cy="17" r="1.8" fill="#FFF"/></svg>`
+      },
+      {
+        name: "Netflix",
+        brain: "Anula tu decisión nocturna arrancando otro capítulo en 5 segundos antes de que apagues la pantalla.",
+        svg: `<svg width="28" height="28" viewBox="0 0 48 48"><rect x="4" y="4" width="40" height="40" rx="10" fill="#141414"/><path d="M16 10h5.6l6.8 18V10H34v28h-5.6L21.6 20v18H16V10z" fill="#E50914"/></svg>`
+      },
+      {
+        name: "YouTube",
+        brain: "Encadena recomendaciones personalizadas en reproducción automática y Shorts rápidos para multiplicar tu tiempo.",
+        svg: `<svg width="32" height="32" viewBox="0 0 48 48"><rect x="4" y="11" width="40" height="26" rx="8" fill="#FF0000"/><polygon points="20,18 32,24 20,30" fill="#FFFFFF"/></svg>`
+      },
+      {
+        name: "Snapchat",
+        brain: "Inventó las rachas de fuego diarias: te obliga a mandar fotos vacías de noche por miedo a perder el contador.",
+        svg: `<svg width="30" height="30" viewBox="0 0 48 48"><rect x="4" y="4" width="40" height="40" rx="11" fill="#FFFC00"/><path d="M24 12c-4.2 0-7 3-7 7.4v3c-1.5.5-2.6 1-2.2 1.9.3.8 1.4 1.1 1.9 1.5-.5 2.2-2.2 3.6-4 4.2-.8.3-.7 1.2.2 1.5 1.5.6 3.2 1.1 4.4 2.1.7.6 1.9 1.2 3.4 1.2h6.6c1.5 0 2.7-.6 3.4-1.2 1.2-1 2.9-1.5 4.4-2.1.9-.3 1-1.2.2-1.5-1.8-.6-3.5-2-4-4.2.5-.4 1.6-.7 1.9-1.5.4-.9-.7-1.4-2.2-1.9v-3C31 15 28.2 12 24 12z" fill="#FFFFFF" stroke="#121212" stroke-width="2.2"/></svg>`
+      },
+      {
+        name: "Duolingo",
+        brain: "Usa aversión a la pérdida: primero genera ansiedad por romper la racha y luego vende protectores para calmarla.",
+        /* Clean authentic Green Duo Owl Silhouette */
+        svg: `<svg width="30" height="30" viewBox="0 0 48 48"><rect x="4" y="4" width="40" height="40" rx="11" fill="#58CC02"/><path d="M12 19c0-5 4-8 8-7 2 .5 3 2 4 2s2-1.5 4-2c4-1 8 2 8 7v11c0 5-5 8-12 8s-12-3-12-8V19z" fill="#89E219"/><ellipse cx="18.5" cy="23" rx="5.2" ry="5.8" fill="#FFF"/><ellipse cx="29.5" cy="23" rx="5.2" ry="5.8" fill="#FFF"/><circle cx="19.2" cy="23.5" r="2.6" fill="#121212"/><circle cx="28.8" cy="23.5" r="2.6" fill="#121212"/><path d="M21 28c1.5-1.2 4.5-1.2 6 0l-3 4.2L21 28z" fill="#FF9600"/></svg>`
+      },
+      {
+        name: "X",
+        brain: "Hizo viral deslizar hacia abajo (pull-to-refresh), copiando la incertidumbre de tirar una palanca de casino.",
+        /* Official double-stroke geometric X mark */
+        svg: `<svg width="28" height="28" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#0F1419"/><path d="M14.23 10.67L19.44 4.6h-1.24l-4.53 5.26L10.05 4.6H5.88l5.47 7.96L5.88 18.9h1.24l4.78-5.56 3.82 5.56h4.17l-5.66-8.23zm-1.69 1.97l-.55-.79L7.56 5.53h1.9l3.57 5.1.55.79 4.65 6.65h-1.9l-3.79-5.43z" fill="#FFFFFF"/></svg>`
+      }
+    ];
+
+    const track = document.getElementById("marqueeTrack");
+    const appModal = document.getElementById("appModal");
+    const appModalLogo = document.getElementById("appModalLogo");
+    const appModalTitle = document.getElementById("appModalTitle");
+    const appModalDesc = document.getElementById("appModalDesc");
+    const appModalClose = document.getElementById("appModalClose");
+
+    function openAppModal(p) {
+      appModalLogo.innerHTML = p.svg;
+      appModalTitle.textContent = p.name;
+      appModalDesc.textContent = p.brain;
+      appModal.classList.add("open");
+      track.style.animationPlayState = "paused";
+      playTone(660, 0.08, "triangle", 0.14);
+    }
+
+    function closeAppModal() {
+      appModal.classList.remove("open");
+      track.style.animationPlayState = "";
+    }
+
+    appModalClose.onclick = closeAppModal;
+    appModal.onclick = (e) => { if (e.target === appModal) closeAppModal(); };
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeAppModal(); });
+
+    // Render twice for seamless infinite belt
+    [...PLATFORMS, ...PLATFORMS].forEach((p) => {
+      const card = document.createElement("div");
+      card.className = "app-slide-card";
+      card.innerHTML = `
+        <div class="app-slide-top">
+          <div class="app-slide-icon">${p.svg}</div>
+          <div class="app-slide-name">${p.name}</div>
+        </div>
+        <div class="app-slide-brain">${p.brain}</div>
+      `;
+      card.onmouseenter = () => playTone(520, 0.04, "sine", 0.08);
+      card.onclick = () => openAppModal(p);
+      track.appendChild(card);
+    });
+
+    /* --- 3. SMOOTH 24FPS TRANSPARENT ROBOT ANIMATIONS --- */
+    const FRAMES = 24;
+    ["seq-cerebro", "seq-colores", "seq-casino"].forEach((dir) => {
+      for (let i = 0; i < FRAMES; i++) {
+        const im = new Image();
+        im.src = `./assets/${dir}/element-${String(i).padStart(2, "0")}.png`;
+      }
+    });
+
+    let fIdx = 0;
+    setInterval(() => {
+      fIdx = (fIdx + 1) % FRAMES;
+      const p = String(fIdx).padStart(2, "0");
+      document.getElementById("bentoCerebroImg").src = `./assets/seq-cerebro/element-${p}.png`;
+      document.getElementById("bentoColoresImg").src = `./assets/seq-colores/element-${p}.png`;
+      document.getElementById("bentoCasinoImg").src = `./assets/seq-casino/element-${p}.png`;
+    }, 44);
+
+    /* --- 4. INTERACTIVE SANDBOXES --- */
+    let dotLock = false;
+    document.getElementById("dotGlyph").onclick = () => {
+      if (dotLock) return;
+      dotLock = true;
+      const b = document.getElementById("dotBadge");
+      playTone(760, 0.08, "triangle", 0.22);
+      b.classList.add("cleared");
+      b.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>`;
+      document.getElementById("dotFeedback").textContent = "Alivio rápido... mira qué pasa en 1 segundo.";
+      setTimeout(() => {
+        b.classList.remove("cleared");
+        b.textContent = "1";
+        dotLock = false;
+        playTone(420, 0.09, "sine", 0.18);
+        document.getElementById("dotFeedback").textContent = "Vuelve otro aviso vacío para traerte de regreso.";
+      }, 1350);
+    };
+
+    const ptrPhone = document.getElementById("ptrPhone");
+    const ptrFeed = document.getElementById("ptrFeed");
+    const ptrTop = document.getElementById("ptrTop");
+    const ptrSpinner = document.getElementById("ptrSpinner");
+    const ptrText = document.getElementById("ptrText");
+    const ptrFeedback = document.getElementById("ptrFeedback");
+    let startY = null, pullD = 0, busyPtr = false;
+
+    ptrPhone.addEventListener("pointerdown", (e) => {
+      if (busyPtr) return;
+      startY = e.clientY;
+      pullD = 0;
+      ptrPhone.setPointerCapture(e.pointerId);
+    });
+    ptrPhone.addEventListener("pointermove", (e) => {
+      if (startY === null || busyPtr) return;
+      pullD = Math.max(0, e.clientY - startY);
+      const damp = Math.min(60, pullD * 0.65);
+      ptrFeed.style.transition = "none";
+      ptrFeed.style.transform = `translateY(${damp}px)`;
+      ptrTop.style.opacity = Math.min(1, damp / 25);
+      ptrSpinner.style.transform = `rotate(${damp * 6}deg)`;
+      ptrText.textContent = damp >= 40 ? "SUELTA" : "JALA";
+    });
+
+    function releasePtr(trigger) {
+      startY = null;
+      if (busyPtr) return;
+      if (trigger >= 40) {
+        busyPtr = true;
+        playTone(500, 0.08, "triangle", 0.2);
+        ptrFeed.style.transition = "transform 0.25s cubic-bezier(0.16,1,0.3,1)";
+        ptrFeed.style.transform = "translateY(48px)";
+        ptrTop.style.opacity = 1;
+        ptrSpinner.classList.add("spin");
+        ptrText.textContent = "CARGANDO...";
+        setTimeout(() => {
+          ptrSpinner.classList.remove("spin");
+          ptrFeed.style.transform = "translateY(0)";
+          ptrTop.style.opacity = 0;
+          busyPtr = false;
+          playTone(720, 0.1, "triangle", 0.22);
+          ptrFeedback.textContent = "Sin novedades. Ese giro de 0.7 s fue suspenso fabricado.";
+        }, 700);
+      } else {
+        ptrFeed.style.transition = "transform 0.25s cubic-bezier(0.16,1,0.3,1)";
+        ptrFeed.style.transform = "translateY(0)";
+        ptrTop.style.opacity = 0;
+      }
+    }
+
+    ptrPhone.addEventListener("pointerup", () => releasePtr(pullD < 6 ? 45 : pullD * 0.65));
+    ptrPhone.addEventListener("pointercancel", () => releasePtr(0));
+
+    let streakOn = true;
+    document.getElementById("streakToggle").onclick = (e) => {
+      streakOn = !streakOn;
+      e.currentTarget.classList.toggle("off", !streakOn);
+      playTone(streakOn ? 640 : 380, 0.1, "triangle", 0.22);
+      document.getElementById("streakNum").textContent = streakOn ? "100" : "0";
+      document.getElementById("streakSub").textContent = streakOn ? "23:58 PM · Faltan 2 minutos" : "00:01 AM · Racha terminada";
+      document.getElementById("streakFeedback").textContent = streakOn
+        ? "Volviste al compromiso diario."
+        : "El contador volvió a cero y tu día sigue intacto.";
+    };
+  </script>
+</body>
+</html>
