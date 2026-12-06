@@ -1160,6 +1160,21 @@
         });
         localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
 
+        fetch("https://script.google.com/macros/s/AKfycbw8QOOaEPy1CaqawqlsMcpknmF6gmFFEKFWbtqTqLMcVocbL8zpH_LYD4qMyum-LA/exec", {
+          method: "POST",
+          mode: "no-cors",
+          body: JSON.stringify({
+            fecha: new Date().toLocaleString("es-MX"),
+            nombre: student.name,
+            edad: student.age,
+            carrera: student.career,
+            cuatrimestre: student.cuatri,
+            app: student.app,
+            porcentaje: `${pct}%`,
+            arquetipo: archetype
+          })
+        }).catch(() => {});
+
         fetch("/quiz/", {
           method: "POST",
           headers: { "Content-Type": "application/x-www-form-urlencoded" },
