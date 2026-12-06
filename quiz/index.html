@@ -149,6 +149,9 @@
       box-shadow: 0 4px 0 #000000, 0 8px 18px rgba(18, 18, 18, 0.24);
       transform: translateY(-2px);
     }
+    html, body, button, a, input, select, .opt-btn, .cuatri-btn, .app-pick-btn {
+      touch-action: manipulation;
+    }
     .err-banner {
       display: none;
       margin-top: 10px;
@@ -685,7 +688,7 @@
               <button type="button" class="cta-btn" id="downloadWrapBtn" style="width:100%; padding:18px 24px; font-size:17px; font-weight:800; border:2px solid #121212; box-shadow:0 6px 0 #121212; justify-content:center;">Descargar Mi Wrap Completo (PNG) ↓</button>
               <button type="button" class="btn-ghost" id="retryBtn" style="width:100%;">Hacer otro intento</button>
             </div>
-            <div id="dlStatus" style="margin-top:10px; font-size:13px; font-weight:600; color:#1c7a00;"></div>
+            <div id="dlStatus" style="display:none; margin-top:12px; padding:14px 18px; border-radius:14px; background:#121212; color:#C1F91E; font-size:14px; font-weight:700; text-align:center;"></div>
           </div>
         </div>
       </div>
@@ -1286,7 +1289,8 @@
         a.href = c.toDataURL("image/png");
         a.click();
         playTone(840, 0.1, "triangle", 0.22);
-        document.getElementById("dlStatus").textContent = "¡Listo! Tu imagen Wrap sin fondos blancos ya se descargó.";
+        document.getElementById("dlStatus").textContent = "Listo: Wrap guardado en tus Descargas (Archivos). Compártelo en tus historias.";
+        document.getElementById("dlStatus").style.display = "block";
       };
 
       robot.onload = () => renderPng(true);
