@@ -1297,27 +1297,52 @@
         ctx.font = "600 22px Inter, sans-serif";
         ctx.fillText("La letra chiquita de internet · #SinTantoRollo", 180, 1845);
 
-        c.toBlob(async (blob) => {
+          const dataUrl = c.toDataURL("image/png");
           const fileName = `wrap-${wrapData.name.toLowerCase().replace(/\s+/g, "-")}.png`;
-          const file = new File([blob], fileName, { type: "image/png" });
-          if (navigator.canShare && navigator.canShare({ files: [file] })) {
-            try {
-              await navigator.share({ files: [file], title: "Mi Wrap Digital — Sin Tanto Rollo" });
-            } catch (e) { /* user cancelled share */ }
+          const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+          if (isIOS || /Android/i.test(navigator.userAgent)) {
+            // Show instant preview modal so user can tap "Guardar en Fotos" or long-press the image
+            let modal = document.getElementById("iosWrapModal");
+            if (!modal) {
+              modal = document.createElement("div");
+              modal.id = "iosWrapModal";
+              modal.style.cssText = "position:fixed;inset:0;z-index:10000;background:rgba(18,18,18,0.88);backdrop-filter:blur(8px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;gap:14px;";
+              modal.innerHTML = `
+                <div style="color:#C1F91E;font-weight:800;font-size:15px;text-align:center;">Mantén presionada la imagen → "Guardar en Fotos"</div>
+                <img id="iosWrapImg" style="max-height:68vh;max-width:100%;border-radius:18px;border:2px solid #C1F91E;box-shadow:0 20px 50px rgba(0,0,0,0.5);" />
+                <div style="display:flex;gap:10px;width:100%;max-width:360px;">
+                  <button id="iosShareBtn" type="button" style="flex:1;padding:14px;border-radius:14px;border:none;background:#C1F91E;color:#121212;font-weight:800;font-size:15px;cursor:pointer;">Guardar / Compartir</button>
+                  <button id="iosCloseBtn" type="button" style="padding:14px 18px;border-radius:14px;border:1.5px solid #FFF;background:transparent;color:#FFF;font-weight:700;font-size:15px;cursor:pointer;">Cerrar</button>
+                </div>
+              `;
+              document.body.appendChild(modal);
+              document.getElementById("iosCloseBtn").onclick = () => { modal.style.display = "none"; };
+            }
+            document.getElementById("iosWrapImg").src = dataUrl;
+            modal.style.display = "flex";
+            // Pre-build File so navigator.share runs synchronously on tap
+            const byteStr = atob(dataUrl.split(",")[1]);
+            const ab = new ArrayBuffer(byteStr.length);
+            const ia = new Uint8Array(ab);
+            for (let i = 0; i < byteStr.length; i++) ia[i] = byteStr.charCodeAt(i);
+            const shareFile = new File([ab], fileName, { type: "image/png" });
+            document.getElementById("iosShareBtn").onclick = () => {
+              if (navigator.share) {
+                navigator.share({ files: [shareFile], title: "Mi Wrap Digital — Sin Tanto Rollo" }).catch(() => {});
+              }
+            };
           } else {
-            const url = URL.createObjectURL(blob);
             const a = document.createElement("a");
             a.download = fileName;
-            a.href = url;
+            a.href = dataUrl;
             a.click();
-            setTimeout(() => URL.revokeObjectURL(url), 4000);
+            const dlEl = document.getElementById("dlStatus");
+            dlEl.textContent = "Listo: Wrap descargado en tu computadora.";
+            dlEl.style.display = "block";
+            setTimeout(() => { dlEl.style.display = "none"; }, 4000);
           }
           playTone(840, 0.1, "triangle", 0.22);
-          const dlEl = document.getElementById("dlStatus");
-          dlEl.textContent = "Listo: Wrap generado. Guárdalo en Fotos o Descargas.";
-          dlEl.style.display = "block";
-          setTimeout(() => { dlEl.style.display = "none"; }, 4500);
-        }, "image/png");
       };
 
       robot.onload = () => renderPng(true);
