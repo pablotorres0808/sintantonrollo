@@ -526,6 +526,17 @@
   </style>
 </head>
 <body>
+  <form name="quiz-respuestas" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+    <input type="hidden" name="form-name" value="quiz-respuestas" />
+    <input type="text" name="fecha" />
+    <input type="text" name="nombre" />
+    <input type="text" name="edad" />
+    <input type="text" name="carrera" />
+    <input type="text" name="cuatrimestre" />
+    <input type="text" name="app" />
+    <input type="text" name="porcentaje" />
+    <input type="text" name="arquetipo" />
+  </form>
   <canvas id="fxCanvas"></canvas>
 
   <header>
@@ -1124,6 +1135,22 @@
           breakdown: { scroll: scores[0], autoplay: scores[1], reddots: scores[2], refresh: scores[3], streaks: scores[4] }
         });
         localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+
+        fetch("/", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: new URLSearchParams({
+            "form-name": "quiz-respuestas",
+            fecha: new Date().toISOString(),
+            nombre: student.name,
+            edad: student.age,
+            carrera: student.career,
+            cuatrimestre: student.cuatri,
+            app: student.app,
+            porcentaje: `${pct}%`,
+            arquetipo: archetype
+          }).toString()
+        }).catch(() => {});
       } catch {}
 
       quizView.classList.add("hidden");
