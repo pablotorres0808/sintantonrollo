@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tu Wrap Digital UTVCO — Sin Tanto Rollo</title>
+  <title>Tu Wrap Digital — Sin Tanto Rollo</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 56'%3E%3Crect x='6' y='12' width='52' height='36' rx='8' fill='%2335AAB9' stroke='%23121212' stroke-width='2.5'/%3E%3Crect x='12' y='17' width='32' height='26' rx='5' fill='%23233133' stroke='%23121212' stroke-width='2'/%3E%3Ccircle cx='23' cy='28' r='3.5' fill='%2382E8F5'/%3E%3Ccircle cx='35' cy='28' r='3.5' fill='%2382E8F5'/%3E%3Cpath d='M25 35 Q29 38 33 35' stroke='%2382E8F5' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3Crect x='48' y='38' width='6' height='4' rx='1' fill='%237D878E' stroke='%23121212' stroke-width='1.5'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -111,42 +111,51 @@
       flex-shrink: 0;
     }
     .cuatri-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
       margin-top: 8px;
     }
     .cuatri-btn {
-      padding: 11px 6px;
-      border-radius: 12px;
-      border: 2px solid var(--border);
-      background: #FFFFFF;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 2px solid #D1D5DB;
+      background: linear-gradient(180deg, #FFFFFF 0%, #F3F4F6 100%);
+      box-shadow: 0 4px 0 #D1D5DB, 0 6px 12px rgba(0, 0, 0, 0.06);
       font-family: inherit;
       font-size: 14px;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
-      transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
     }
     .cuatri-btn:hover {
+      transform: translateY(-2px);
       border-color: #121212;
-      transform: translateY(-1px);
+      box-shadow: 0 6px 0 #121212, 0 8px 16px rgba(0, 0, 0, 0.1);
+    }
+    .cuatri-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #121212;
     }
     .cuatri-btn.active {
-      background: var(--lime);
+      background: linear-gradient(180deg, #2A2D34 0%, #121212 100%);
+      color: #FFFFFF;
       border-color: #121212;
-      box-shadow: 0 4px 12px rgba(18, 18, 18, 0.1);
+      box-shadow: 0 4px 0 #000000, 0 8px 18px rgba(18, 18, 18, 0.24);
+      transform: translateY(-2px);
     }
     .err-banner {
       display: none;
-      margin-top: 12px;
-      padding: 11px 14px;
-      border-radius: 12px;
-      background: #FFF1F0;
-      border: 1.5px solid #FF3B30;
-      color: #C62828;
+      margin-top: 10px;
       font-size: 13.5px;
       font-weight: 700;
+      color: #D92D20;
+      letter-spacing: -0.01em;
     }
     .err-banner.show { display: block; }
     .input-error {
@@ -537,7 +546,7 @@
       <div id="setupView" class="setup-grid">
         <div>
           <h1 style="font-size:clamp(32px, 4vw, 48px); line-height:1.05; margin-bottom:10px;">
-            Tu Wrap Digital <span style="background:var(--lime); padding:0 8px; border-radius:10px;">UTVCO</span>
+            Tu Wrap <span style="background:var(--lime); padding:0 8px; border-radius:10px;">Digital</span>
           </h1>
           <p style="font-size:15px; color:var(--muted);">
             Descubre en 60 segundos qué trampa psicológica domina tu tiempo frente a la pantalla y descarga tu tarjeta personalizada.
@@ -561,7 +570,7 @@
               </select>
             </div>
             <div class="field">
-              <label for="inCareer">Carrera UTVCO</label>
+              <label for="inCareer">Carrera</label>
               <select id="inCareer">
                 <option value="Gastronomía">Gastronomía</option>
                 <option value="Negocios y Mercadotecnia">Negocios y Mercadotecnia</option>
@@ -899,7 +908,7 @@
     document.getElementById("startBtn").onclick = () => {
       const n = inNameEl.value.trim();
       if (!n) {
-        errTextEl.textContent = "⚠️ Escribe tu nombre para que salga grande en tu Wrap.";
+        errTextEl.textContent = "Escribe tu nombre para que salga grande en tu Wrap.";
         errTextEl.classList.add("show");
         inNameEl.classList.add("input-error");
         inNameEl.focus();
@@ -1251,7 +1260,7 @@
 
         ctx.fillStyle = "#8B8F96";
         ctx.font = "600 22px Inter, sans-serif";
-        ctx.fillText("La letra chiquita de internet · Proyecto UTVCO · #SinTantoRollo", 180, 1845);
+        ctx.fillText("La letra chiquita de internet · #SinTantoRollo", 180, 1845);
 
         const a = document.createElement("a");
         a.download = `wrap-${wrapData.name.toLowerCase().replace(/\s+/g, "-")}-utvco.png`;
