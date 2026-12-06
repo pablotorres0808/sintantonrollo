@@ -492,6 +492,16 @@
       transform: scale(1.08);
     }
 
+    html, body, button, a, .app-slide-card {
+      touch-action: manipulation;
+    }
+
+    @media (max-width: 820px) {
+      .bento-colores-grid {
+        grid-template-columns: 1fr !important;
+      }
+    }
+
     /* Tech Glitch Effect */
     .glitch-word {
       position: relative;
