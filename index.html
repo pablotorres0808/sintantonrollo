@@ -492,6 +492,49 @@
       transform: scale(1.08);
     }
 
+    /* Tech Glitch Effect */
+    .glitch-word {
+      position: relative;
+      display: inline-block;
+    }
+
+    .glitch-word::before,
+    .glitch-word::after {
+      content: attr(data-text);
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .glitch-word::before {
+      color: #25F4EE;
+      z-index: -1;
+      animation: glitchCyan 3.2s infinite linear alternate-reverse;
+    }
+
+    .glitch-word::after {
+      color: #FE2C55;
+      z-index: -2;
+      animation: glitchPink 2.7s infinite linear alternate-reverse;
+    }
+
+    @keyframes glitchCyan {
+      0%, 88%, 100% { transform: translate(0); opacity: 0; }
+      90% { transform: translate(-3px, 1px); opacity: 0.85; clip-path: inset(10% 0 55% 0); }
+      93% { transform: translate(3px, -1px); opacity: 0.85; clip-path: inset(45% 0 15% 0); }
+      96% { transform: translate(-2px, 0); opacity: 0.85; clip-path: inset(20% 0 40% 0); }
+    }
+
+    @keyframes glitchPink {
+      0%, 86%, 100% { transform: translate(0); opacity: 0; }
+      89% { transform: translate(3px, -1px); opacity: 0.85; clip-path: inset(50% 0 10% 0); }
+      92% { transform: translate(-3px, 2px); opacity: 0.85; clip-path: inset(15% 0 55% 0); }
+      95% { transform: translate(2px, 0); opacity: 0.85; clip-path: inset(35% 0 25% 0); }
+    }
+
     .app-slide-name {
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-weight: 800;
@@ -771,7 +814,7 @@
       <div class="bento span-12 hero-bento">
         <div>
           <div class="hero-eyebrow-line">La letra chiquita de internet</div>
-          <h1>Ingeniería Social <span>Multimillonaria</span></h1>
+          <h1>Ingeniería Social <span class="glitch-word" data-text="Multimillonaria">Multimillonaria</span></h1>
           <p class="hero-sub">
             Descubre cómo cada deslizamiento, alerta roja y racha nocturna fue diseñada desde la programación hasta tu pantalla para capturar tu atención.
           </p>
@@ -1032,6 +1075,10 @@
         svg: `<svg width="28" height="28" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#0F1419"/><path d="M14.23 10.67L19.44 4.6h-1.24l-4.53 5.26L10.05 4.6H5.88l5.47 7.96L5.88 18.9h1.24l4.78-5.56 3.82 5.56h4.17l-5.66-8.23zm-1.69 1.97l-.55-.79L7.56 5.53h1.9l3.57 5.1.55.79 4.65 6.65h-1.9l-3.79-5.43z" fill="#FFFFFF"/></svg>`
       }
     ];
+
+    <script>
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    window.scrollTo(0, 0);
 
     const track = document.getElementById("marqueeTrack");
     const appModal = document.getElementById("appModal");
