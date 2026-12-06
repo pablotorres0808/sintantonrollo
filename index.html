@@ -814,9 +814,9 @@
       <div class="bento span-12 hero-bento">
         <div>
           <div class="hero-eyebrow-line">La letra chiquita de internet</div>
-          <h1>Ingeniería Social <span class="glitch-word" data-text="Multimillonaria">Multimillonaria</span></h1>
+          <h1><span class="glitch-word" data-text="Ingeniería">Ingeniería</span> Social <span class="glitch-word" data-text="Multimillonaria">Multimillonaria</span></h1>
           <p class="hero-sub">
-            Descubre cómo cada deslizamiento, alerta roja y racha nocturna fue diseñada desde la programación hasta tu pantalla para capturar tu atención.
+            Descubre cómo cada deslizamiento, alerta roja y racha nocturna fue diseñada desde la programación hasta tu pantalla para capturar tu <span class="glitch-word" data-text="atención.">atención.</span>
           </p>
           <div class="cta-row">
             <a href="/quiz/" class="btn-primary">
@@ -1076,9 +1076,34 @@
       }
     ];
 
-    <script>
     if ("scrollRestoration" in history) history.scrollRestoration = "manual";
     window.scrollTo(0, 0);
+    window.addEventListener("load", () => setTimeout(() => window.scrollTo(0, 0), 0));
+    window.addEventListener("beforeunload", () => window.scrollTo(0, 0));
+
+    // Real letter-breaking tech glitch on key words
+    const GLITCH_CHARS = "!<>-_\\/[]{}—=+*^?#01";
+    document.querySelectorAll(".glitch-word").forEach((el, idx) => {
+      const orig = el.dataset.text || el.textContent;
+      const runGlitch = () => {
+        let iter = 0;
+        const iv = setInterval(() => {
+          el.textContent = orig
+            .split("")
+            .map((ch, i) => (i < iter ? orig[i] : GLITCH_CHARS[Math.floor(Math.random() * GLITCH_CHARS.length)]))
+            .join("");
+          iter += 0.6;
+          if (iter >= orig.length) {
+            clearInterval(iv);
+            el.textContent = orig;
+          }
+        }, 35);
+      };
+      setTimeout(() => {
+        runGlitch();
+        setInterval(runGlitch, 3800 + idx * 700);
+      }, 900 + idx * 450);
+    });
 
     const track = document.getElementById("marqueeTrack");
     const appModal = document.getElementById("appModal");
