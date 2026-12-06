@@ -579,7 +579,7 @@
                 <option value="Mecatrónica">Mecatrónica</option>
                 <option value="Energía y Desarrollo Sostenible">Energía y Desarrollo Sostenible</option>
                 <option value="Agricultura Sustentable y Protegida">Agricultura Sustentable y Protegida</option>
-                <option value="Otra / Invitado">Otra carrera / Invitado</option>
+                <option value="No soy estudiante">No soy estudiante / Otra</option>
               </select>
             </div>
             <div class="field" style="grid-column: 1 / -1;">
@@ -681,9 +681,9 @@
               <div id="barsWrap"></div>
             </div>
 
-            <div style="display:flex; flex-wrap:wrap; gap:12px;">
-              <button type="button" class="cta-btn" id="downloadWrapBtn">Descargar Mi Wrap Completo (PNG) ↓</button>
-              <button type="button" class="btn-ghost" id="retryBtn">Hacer otro intento</button>
+            <div style="display:flex; flex-direction:column; gap:12px;">
+              <button type="button" class="cta-btn" id="downloadWrapBtn" style="width:100%; padding:18px 24px; font-size:17px; font-weight:800; border:2px solid #121212; box-shadow:0 6px 0 #121212; justify-content:center;">Descargar Mi Wrap Completo (PNG) ↓</button>
+              <button type="button" class="btn-ghost" id="retryBtn" style="width:100%;">Hacer otro intento</button>
             </div>
             <div id="dlStatus" style="margin-top:10px; font-size:13px; font-weight:600; color:#1c7a00;"></div>
           </div>
@@ -894,6 +894,21 @@
     const setupView = document.getElementById("setupView");
     const quizView = document.getElementById("quizView");
     const resultView = document.getElementById("resultView");
+    const noEstBtn = document.createElement("button");
+    noEstBtn.type = "button";
+    noEstBtn.className = "cuatri-btn";
+    noEstBtn.style.width = "auto";
+    noEstBtn.style.padding = "0 18px";
+    noEstBtn.style.borderRadius = "99px";
+    noEstBtn.textContent = "No soy estudiante";
+    noEstBtn.onclick = () => {
+      selectedCuatri = "No estudiante";
+      cGrid.querySelectorAll(".cuatri-btn").forEach((x) => x.classList.remove("active"));
+      noEstBtn.classList.add("active");
+      playTone(580, 0.06);
+    };
+    cGrid.appendChild(noEstBtn);
+
     const qStage = document.getElementById("qStage");
 
     const inNameEl = document.getElementById("inName");
