@@ -65,6 +65,50 @@
       font-size: 16px;
     }
 
+    select {
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23121212' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 38px !important;
+      cursor: pointer;
+    }
+    .app-picker-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(105px, 1fr));
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .app-pick-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 11px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .app-pick-btn:hover {
+      transform: translateY(-2px);
+      border-color: #121212;
+    }
+    .app-pick-btn.active {
+      background: var(--lime);
+      border-color: #121212;
+      box-shadow: 0 4px 12px rgba(18, 18, 18, 0.1);
+    }
+    .app-pick-btn svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
     .nav-right { display: flex; align-items: center; gap: 12px; }
 
     .btn-ghost {
@@ -485,21 +529,15 @@
                 <option value="Otra / Invitado">Otra carrera / Invitado</option>
               </select>
             </div>
-            <div class="field">
-              <label for="inApp">App que más usas</label>
-              <select id="inApp">
-                <option value="TikTok">TikTok</option>
-                <option value="Instagram">Instagram</option>
-                <option value="YouTube">YouTube</option>
-                <option value="Netflix">Netflix</option>
-                <option value="Snapchat">Snapchat / Duolingo</option>
-                <option value="X">X</option>
-              </select>
+            <div class="field" style="grid-column: 1 / -1;">
+              <label>Toca la app que más usas</label>
+              <input type="hidden" id="inApp" value="TikTok" />
+              <div class="app-picker-grid" id="appPickerGrid"></div>
             </div>
           </div>
 
           <div class="field">
-            <label>Cuatrimestre actual (1° al 10°)</label>
+            <label>Toca tu cuatrimestre actual (1° al 10°)</label>
             <div class="cuatri-grid" id="cuatriGrid"></div>
           </div>
 
@@ -637,7 +675,32 @@
       if (soundOn) playTone(680, 0.1, "triangle", 0.22);
     };
 
-    /* --- 2. CUATRIMESTRE 1..10 --- */
+    /* --- 2. APP PICKER & CUATRIMESTRE 1..10 --- */
+    const APPS_LIST = [
+      { name: "TikTok", svg: `<svg viewBox="0 0 48 48"><path d="M34.1 14.3a9 9 0 0 1-5.8-7.4h-5.3v23.4a5.4 5.4 0 1 1-3.8-5.2v-5.5a10.9 10.9 0 1 0 9.1 10.7V18.3a14.2 14.2 0 0 0 8.2 2.6v-5.3a9 9 0 0 1-2.4-1.3z" fill="#25F4EE" transform="translate(-1.5,-1.5)"/><path d="M34.1 14.3a9 9 0 0 1-5.8-7.4h-5.3v23.4a5.4 5.4 0 1 1-3.8-5.2v-5.5a10.9 10.9 0 1 0 9.1 10.7V18.3a14.2 14.2 0 0 0 8.2 2.6v-5.3a9 9 0 0 1-2.4-1.3z" fill="#FE2C55" transform="translate(1.5,1.5)"/><path d="M34.1 14.3a9 9 0 0 1-5.8-7.4h-5.3v23.4a5.4 5.4 0 1 1-3.8-5.2v-5.5a10.9 10.9 0 1 0 9.1 10.7V18.3a14.2 14.2 0 0 0 8.2 2.6v-5.3a9 9 0 0 1-2.4-1.3z" fill="#121212"/></svg>` },
+      { name: "Instagram", svg: `<svg viewBox="0 0 48 48"><defs><linearGradient id="igQ" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#FD5949"/><stop offset="50%" stop-color="#D6249F"/><stop offset="100%" stop-color="#285AEB"/></linearGradient></defs><rect x="6" y="6" width="36" height="36" rx="11" fill="url(#igQ)"/><rect x="13" y="13" width="22" height="22" rx="7" fill="none" stroke="#FFF" stroke-width="3"/><circle cx="24" cy="24" r="5" fill="none" stroke="#FFF" stroke-width="3"/><circle cx="31" cy="17" r="1.8" fill="#FFF"/></svg>` },
+      { name: "YouTube", svg: `<svg viewBox="0 0 48 48"><rect x="4" y="11" width="40" height="26" rx="8" fill="#FF0000"/><polygon points="20,18 32,24 20,30" fill="#FFFFFF"/></svg>` },
+      { name: "Netflix", svg: `<svg viewBox="0 0 48 48"><rect x="4" y="4" width="40" height="40" rx="10" fill="#141414"/><path d="M16 10h5.6l6.8 18V10H34v28h-5.6L21.6 20v18H16V10z" fill="#E50914"/></svg>` },
+      { name: "Snapchat", svg: `<svg viewBox="0 0 48 48"><rect x="4" y="4" width="40" height="40" rx="11" fill="#FFFC00"/><path d="M24 12c-4.2 0-7 3-7 7.4v3c-1.5.5-2.6 1-2.2 1.9.3.8 1.4 1.1 1.9 1.5-.5 2.2-2.2 3.6-4 4.2-.8.3-.7 1.2.2 1.5 1.5.6 3.2 1.1 4.4 2.1.7.6 1.9 1.2 3.4 1.2h6.6c1.5 0 2.7-.6 3.4-1.2 1.2-1 2.9-1.5 4.4-2.1.9-.3 1-1.2.2-1.5-1.8-.6-3.5-2-4-4.2.5-.4 1.6-.7 1.9-1.5.4-.9-.7-1.4-2.2-1.9v-3C31 15 28.2 12 24 12z" fill="#FFFFFF" stroke="#121212" stroke-width="2.2"/></svg>` },
+      { name: "Duolingo", svg: `<svg viewBox="0 0 48 48"><rect x="4" y="4" width="40" height="40" rx="11" fill="#58CC02"/><path d="M12 19c0-5 4-8 8-7 2 .5 3 2 4 2s2-1.5 4-2c4-1 8 2 8 7v11c0 5-5 8-12 8s-12-3-12-8V19z" fill="#89E219"/><ellipse cx="18.5" cy="23" rx="5.2" ry="5.8" fill="#FFF"/><ellipse cx="29.5" cy="23" rx="5.2" ry="5.8" fill="#FFF"/><circle cx="19.2" cy="23.5" r="2.6" fill="#121212"/><circle cx="28.8" cy="23.5" r="2.6" fill="#121212"/><path d="M21 28c1.5-1.2 4.5-1.2 6 0l-3 4.2L21 28z" fill="#FF9600"/></svg>` },
+      { name: "X", svg: `<svg viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#0F1419"/><path d="M14.23 10.67L19.44 4.6h-1.24l-4.53 5.26L10.05 4.6H5.88l5.47 7.96L5.88 18.9h1.24l4.78-5.56 3.82 5.56h4.17l-5.66-8.23zm-1.69 1.97l-.55-.79L7.56 5.53h1.9l3.57 5.1.55.79 4.65 6.65h-1.9l-3.79-5.43z" fill="#FFFFFF"/></svg>` }
+    ];
+    const appPickerGrid = document.getElementById("appPickerGrid");
+    const inAppInput = document.getElementById("inApp");
+    APPS_LIST.forEach((app, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "app-pick-btn" + (idx === 0 ? " active" : "");
+      btn.innerHTML = `${app.svg}<span>${app.name}</span>`;
+      btn.onclick = () => {
+        inAppInput.value = app.name;
+        appPickerGrid.querySelectorAll(".app-pick-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        playTone(620, 0.06);
+      };
+      appPickerGrid.appendChild(btn);
+    });
+
     let selectedCuatri = "1°";
     const cGrid = document.getElementById("cuatriGrid");
     for (let i = 1; i <= 10; i++) {

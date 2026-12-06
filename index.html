@@ -892,20 +892,38 @@
       </div>
 
       <!-- BENTO 03: Por qué usan estos colores -->
-      <div class="bento span-12 warm" style="display:grid; grid-template-columns: 1fr 1.1fr; gap:28px; align-items:center;">
+      <div class="bento span-12 warm bento-colores-grid" style="display:grid; grid-template-columns: 1.15fr 0.85fr; gap:28px; align-items:center;">
         <div>
-          <h2 style="font-size:32px; margin-bottom:14px;">Por qué usan estos <span class="glitch-word" data-text="colores">colores</span> en tu celular</h2>
+          <h2 style="font-size:32px; margin-bottom:12px;">Por qué usan estos <span class="glitch-word" data-text="colores">colores</span> en tu celular</h2>
           <p style="font-size:15px; color:var(--muted); margin-bottom:18px;">
             Ningún color está ahí por casualidad: las empresas los eligen porque disparan reflejos antiguos de alerta y calma visual.
           </p>
-          <div style="display:flex; flex-direction:column; gap:14px;">
-            <div class="sw-item"><span class="sw-circle" style="background:#FF3B30;"></span> Rojo en avisos: el cerebro lo asocia a peligro y te obliga a limpiar la alerta.</div>
-            <div class="sw-item"><span class="sw-circle" style="background:#121212;"></span> Fondos oscuros: borran los bordes físicos y disimulan cuánto tiempo llevas.</div>
-            <div class="sw-item"><span class="sw-circle" style="background:#FF7A00;"></span> Flamas cálidas: representan energía viva que sientes perder si llega a cero.</div>
+          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap:12px;">
+            <div style="background:#FFFFFF; border:1px solid rgba(18,18,18,0.1); border-radius:16px; padding:14px 16px; box-shadow:0 4px 14px rgba(0,0,0,0.04); display:flex; flex-direction:column; gap:8px;">
+              <div style="display:flex; align-items:center; gap:10px; font-weight:800; font-size:14.5px; color:#121212;">
+                <span class="sw-circle" style="background:#FF3B30; width:14px; height:14px; border-radius:50%; flex-shrink:0;"></span>
+                Rojo en avisos
+              </div>
+              <div style="font-size:13.5px; color:#4A4E54; line-height:1.45;">El cerebro lo asocia a peligro y te obliga a limpiar la alerta.</div>
+            </div>
+            <div style="background:#FFFFFF; border:1px solid rgba(18,18,18,0.1); border-radius:16px; padding:14px 16px; box-shadow:0 4px 14px rgba(0,0,0,0.04); display:flex; flex-direction:column; gap:8px;">
+              <div style="display:flex; align-items:center; gap:10px; font-weight:800; font-size:14.5px; color:#121212;">
+                <span class="sw-circle" style="background:#121212; width:14px; height:14px; border-radius:50%; flex-shrink:0;"></span>
+                Fondos oscuros
+              </div>
+              <div style="font-size:13.5px; color:#4A4E54; line-height:1.45;">Borran los bordes físicos y disimulan cuánto tiempo llevas.</div>
+            </div>
+            <div style="background:#FFFFFF; border:1px solid rgba(18,18,18,0.1); border-radius:16px; padding:14px 16px; box-shadow:0 4px 14px rgba(0,0,0,0.04); display:flex; flex-direction:column; gap:8px;">
+              <div style="display:flex; align-items:center; gap:10px; font-weight:800; font-size:14.5px; color:#121212;">
+                <span class="sw-circle" style="background:#FF7A00; width:14px; height:14px; border-radius:50%; flex-shrink:0;"></span>
+                Flamas cálidas
+              </div>
+              <div style="font-size:13.5px; color:#4A4E54; line-height:1.45;">Representan energía viva que sientes perder si llega a cero.</div>
+            </div>
           </div>
         </div>
-        <div class="sprite-stage" style="margin-top:0;">
-          <img id="bentoColoresImg" src="./assets/seq-colores/element-00.png" alt="Robot explicando colores" />
+        <div class="sprite-stage" style="margin-top:0; min-height:260px; display:flex; align-items:center; justify-content:center;">
+          <img id="bentoColoresImg" src="./assets/seq-colores/element-00.png" alt="Robot explicando colores" style="width:100%; max-width:320px; height:auto; display:block;" />
         </div>
       </div>
     </section>
