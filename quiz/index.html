@@ -544,7 +544,7 @@
   </style>
 </head>
 <body>
-  <form name="quiz-respuestas" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+  <form name="quiz-respuestas" method="POST" action="/quiz/" data-netlify="true" netlify-honeypot="bot-field" hidden>
     <input type="hidden" name="form-name" value="quiz-respuestas" />
     <input type="text" name="fecha" />
     <input type="text" name="nombre" />
@@ -1160,7 +1160,7 @@
         });
         localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
 
-        fetch("/", {
+        fetch("/quiz/", {
           method: "POST",
           headers: { "Content-Type": "application/x-www-form-urlencoded" },
           body: new URLSearchParams({
