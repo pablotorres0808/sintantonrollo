@@ -160,10 +160,28 @@
       font-size: 16px !important;
     }
     @media (max-width: 560px) {
-      .nav { padding: 0 12px; gap: 8px; }
-      .nav-right { gap: 6px; }
+      .nav {
+        padding: 0 12px;
+        height: 60px;
+        gap: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .brand { font-size: 14px; gap: 6px; white-space: nowrap; }
+      .nav-right { gap: 8px; flex-shrink: 0; align-items: center; }
+      #soundBtn { width: 34px; height: 34px; padding: 0; justify-content: center; }
       #soundBtn span { display: none; }
-      .nav-back { padding: 7px 11px; font-size: 12.5px; white-space: nowrap; }
+      .nav-back {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 34px;
+        padding: 0 12px;
+        font-size: 12px;
+        line-height: 1;
+        white-space: nowrap;
+      }
     }
     .err-banner {
       display: none;
@@ -726,12 +744,18 @@
     /* --- 1. REAL AUDIBLE WEB AUDIO --- */
     let soundOn = true;
     let audioCtx = null;
+    function unlockAudio() {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!audioCtx && Ctx) audioCtx = new Ctx();
+      if (audioCtx && audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+    }
+    ["touchstart", "pointerdown", "click"].forEach((ev) =>
+      document.addEventListener(ev, unlockAudio, { once: true, passive: true })
+    );
     function playTone(freq, dur = 0.08, type = "triangle", gainVal = 0.22) {
       if (!soundOn) return;
       try {
-        const Ctx = window.AudioContext || window.webkitAudioContext;
-        if (!audioCtx) audioCtx = new Ctx();
-        if (audioCtx.state === "suspended") audioCtx.resume();
+        unlockAudio();
         const now = audioCtx.currentTime;
         const o = audioCtx.createOscillator();
         const g = audioCtx.createGain();
