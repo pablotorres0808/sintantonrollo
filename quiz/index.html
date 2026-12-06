@@ -903,6 +903,7 @@
     noEstBtn.textContent = "No soy estudiante";
     noEstBtn.onclick = () => {
       selectedCuatri = "No estudiante";
+      document.getElementById("inCareer").value = "No soy estudiante";
       cGrid.querySelectorAll(".cuatri-btn").forEach((x) => x.classList.remove("active"));
       noEstBtn.classList.add("active");
       playTone(580, 0.06);
@@ -1116,7 +1117,10 @@
       confetti();
 
       document.getElementById("wrapBigName").textContent = student.name.toUpperCase();
-      document.getElementById("wrapCareerLine").textContent = `${student.career} · ${student.cuatri} Cuatri · ${student.age} años`;
+      document.getElementById("wrapCareerLine").textContent =
+        student.cuatri === "No estudiante" || student.career === "No soy estudiante"
+          ? `Invitado · ${student.age} años`
+          : `${student.career} · ${student.cuatri} Cuatri · ${student.age} años`;
       document.getElementById("wrapPct").textContent = `${pct}%`;
       document.getElementById("wrapArchetype").textContent = archetype;
       document.getElementById("wrapShortNote").textContent = shortNote;
